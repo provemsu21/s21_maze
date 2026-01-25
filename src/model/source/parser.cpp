@@ -23,12 +23,12 @@ std::string Parser::getNextNonEmptyLine() {
   throw std::runtime_error("Unexpected end of file");
 }
 
-vector<int> Parser::parseLine(const std::string &line) {
+vector<int> Parser::parseLine(const std::string &line, bool check_values) {
   std::vector<int> row;
   std::istringstream iss(line);
   int val;
   while (iss >> val) {
-    if (val != 0 && val != 1) {
+    if (check_values && val != 0 && val != 1) {
       throw std::runtime_error("Invalid value in line: " + line +
                                ". Expected 0 or 1, got " + std::to_string(val));
     }
@@ -47,7 +47,7 @@ vector<int> Parser::parseLine(const std::string &line) {
 std::pair<int, int> Parser::parseMatrixSize() {
   std::pair<int, int> size;
   std::string line = getNextNonEmptyLine();
-  std::vector<int> values = parseLine(line);
+  std::vector<int> values = parseLine(line, false);
   size.first = values[0];
   size.second = values[1];
 

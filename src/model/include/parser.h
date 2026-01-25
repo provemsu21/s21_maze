@@ -15,7 +15,7 @@ private:
   std::ifstream is_;
 
   std::string getNextNonEmptyLine();
-  vector<int> parseLine(const std::string &line);
+  vector<int> parseLine(const std::string &line, bool check_values = true);
   std::vector<std::vector<int>> parseMatrix(int rows, int cols);
   std::pair<int, int> parseMatrixSize();
 
