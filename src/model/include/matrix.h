@@ -17,6 +17,13 @@ private:
 
 public:
   Matrix() = default;
+  explicit Matrix(std::vector<std::vector<int>> &&data, size_t n, size_t m)
+      : matrix_(std::move(data)), n_(n), m_(m) {
+
+    if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
+      throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
+    }
+  }
   Matrix(size_t n, size_t m) : n_(n), m_(m) {
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
