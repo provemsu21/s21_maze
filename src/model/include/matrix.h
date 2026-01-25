@@ -1,3 +1,6 @@
+#ifndef MODEL_INCLUDE_MATRIX_H_
+#define MODEL_INCLUDE_MATRIX_H_
+
 #include <exception>
 #include <utility>
 #include <vector>
@@ -69,3 +72,5 @@ public:
   size_t getRows() const { return n_; }
   size_t getCols() const { return m_; }
 };
+
+#endif // MODEL_INCLUDE_MATRIX_H_
