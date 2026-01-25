@@ -4,7 +4,9 @@
 #include "matrix.h"
 #include "maze.h"
 #include "parser.h"
+#include <fstream>
 #include <string>
+#include <type_traits>
 
 class MazeLoader {
 public:
@@ -21,6 +23,42 @@ public:
     Maze maze(std::move(right_walls), std::move(bottom_walls));
 
     return maze;
+  }
+};
+
+class MazeSaver {
+private:
+  void writeMatrix(std::ofstream &os, const Matrix &matrix) {
+    size_t rows = matrix.getRows();
+    size_t cols = matrix.getCols();
+    for (size_t i = 0; i < rows; ++i) {
+      for (size_t j = 0; j < cols; ++j) {
+        os << matrix.at(i, j);
+        if (j != cols - 1) {
+          os << " ";
+        }
+      }
+      os << "\n";
+    }
+  }
+
+public:
+  void saveMazeToFile(const Maze &maze, const std::string &filepath) {
+    std::ofstream os(filepath, std::ios::out);
+    if (!os.is_open()) {
+      throw std::runtime_error("Cannot open file " + filepath);
+    }
+
+    size_t rows = maze.getRows();
+    size_t cols = maze.getCols();
+
+    os << rows << " " << cols << "\n";
+
+    writeMatrix(os, maze.getRightWalls());
+    os << "\n";
+    writeMatrix(os, maze.getBottomWalls());
+
+    os.close();
   }
 };
 
