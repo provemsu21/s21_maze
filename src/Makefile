@@ -1,8 +1,9 @@
 CXX = g++
 CXXFLAGS = -std=c++20 -Wall -Wextra -I./model/include
+SOURCES = main.cpp model/source/maze_generator.cpp model/source/parser.cpp
 
 all: clean
-	$(CXX) $(CXXFLAGS) main.cpp model/source/parser.cpp -o maze_test
+	$(CXX) $(CXXFLAGS) $(SOURCES) -o maze_test
 	./maze_test
 
 clean:
