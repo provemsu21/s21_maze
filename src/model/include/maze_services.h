@@ -28,7 +28,7 @@ public:
 
 class MazeSaver {
 private:
-  void writeMatrix(std::ofstream &os, const Matrix &matrix) {
+  void writeMatrix(std::ofstream &os, const Matrix<int> &matrix) {
     size_t rows = matrix.getRows();
     size_t cols = matrix.getCols();
     for (size_t i = 0; i < rows; ++i) {

@@ -7,9 +7,9 @@
 class MazeEllerGenerator {
 private:
   size_t rows_, cols_;
-  Matrix right_walls_;
-  Matrix bottom_walls_;
-  Matrix sets_;
+  Matrix<int> right_walls_;
+  Matrix<int> bottom_walls_;
+  Matrix<int> sets_;
   int current_set_number_ = 0;
 
   int generateChoice();

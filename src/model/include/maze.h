@@ -5,21 +5,21 @@
 
 class Maze {
 private:
-  Matrix right_walls_;
-  Matrix bottom_walls_;
+  Matrix<int> right_walls_;
+  Matrix<int> bottom_walls_;
 
 public:
-  Maze(const Matrix &r_walls, const Matrix &b_walls)
+  Maze(const Matrix<int> &r_walls, const Matrix<int> &b_walls)
       : right_walls_(r_walls), bottom_walls_(b_walls) {}
 
-  Maze(Matrix &&r_walls, Matrix &&b_walls)
+  Maze(Matrix<int> &&r_walls, Matrix<int> &&b_walls)
       : right_walls_(std::move(r_walls)), bottom_walls_(std::move(b_walls)) {}
 
   Maze(size_t rows, size_t cols)
       : right_walls_(rows, cols), bottom_walls_(rows, cols) {}
 
-  const Matrix &getRightWalls() const { return right_walls_; }
-  const Matrix &getBottomWalls() const { return bottom_walls_; }
+  const Matrix<int> &getRightWalls() const { return right_walls_; }
+  const Matrix<int> &getBottomWalls() const { return bottom_walls_; }
 
   bool hasRightWall(size_t i, size_t j) const {
     return right_walls_.at(i, j) == 1;

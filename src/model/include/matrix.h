@@ -5,19 +5,19 @@
 #include <utility>
 #include <vector>
 
-class Matrix {
+template <typename T> class Matrix {
 private:
   static constexpr size_t MAX_N_SIZE_ = 50;
   static constexpr size_t MAX_M_SIZE_ = 50;
 
-  std::vector<std::vector<int>> matrix_;
+  std::vector<std::vector<T>> matrix_;
 
   size_t n_ = 10;
   size_t m_ = 10;
 
 public:
   Matrix() = default;
-  explicit Matrix(std::vector<std::vector<int>> &&data, size_t n, size_t m)
+  explicit Matrix(std::vector<std::vector<T>> &&data, size_t n, size_t m)
       : matrix_(std::move(data)), n_(n), m_(m) {
 
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
@@ -28,7 +28,7 @@ public:
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
     }
-    matrix_.resize(n_, std::vector<int>(m_, 0));
+    matrix_.resize(n_, std::vector<T>(m_, 0));
   }
   Matrix(const Matrix &other)
       : matrix_(other.matrix_), n_(other.n_), m_(other.m_) {}
@@ -62,14 +62,14 @@ public:
 
   ~Matrix() = default;
 
-  int &at(size_t i, size_t j) {
+  T &at(size_t i, size_t j) {
     if (i >= n_ || j >= m_) {
       throw std::out_of_range("Index out of bounds");
     }
     return matrix_[i][j];
   }
 
-  const int &at(size_t i, size_t j) const {
+  const T &at(size_t i, size_t j) const {
     if (i >= n_ || j >= m_) {
       throw std::out_of_range("Index out of bounds");
     }
