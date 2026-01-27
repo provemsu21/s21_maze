@@ -24,12 +24,23 @@ public:
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
     }
   }
-  Matrix(size_t n, size_t m) : n_(n), m_(m) {
+  Matrix(size_t n, size_t m) : n_(n), m_(m) { // MyObj
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
     }
-    matrix_.resize(n_, std::vector<T>(m_, 0));
+    matrix_.resize(n_);
+    for (auto &row : matrix_) {
+      row.resize(m_);
+    }
   }
+
+  Matrix(size_t n, size_t m, const T &default_value) : n_(n), m_(m) {
+    if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
+      throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
+    }
+    matrix_.resize(n_, std::vector<T>(m_, default_value));
+  }
+
   Matrix(const Matrix &other)
       : matrix_(other.matrix_), n_(other.n_), m_(other.m_) {}
   Matrix &operator=(const Matrix &other) {

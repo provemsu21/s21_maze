@@ -106,9 +106,9 @@ Maze MazeEllerGenerator::generateMaze(size_t i, size_t j) {
   rows_ = i;
   cols_ = j;
 
-  right_walls_ = Matrix<int>(rows_, cols_);
-  bottom_walls_ = Matrix<int>(rows_, cols_);
-  sets_ = Matrix<int>(rows_, cols_);
+  right_walls_ = Matrix<int>(rows_, cols_, 0);
+  bottom_walls_ = Matrix<int>(rows_, cols_, 0);
+  sets_ = Matrix<int>(rows_, cols_, 0);
 
   initFirstRow();
 
