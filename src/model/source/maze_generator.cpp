@@ -36,7 +36,7 @@ void MazeEllerGenerator::mergeSets(size_t row, int old_set, int new_set) {
 }
 
 void MazeEllerGenerator::mergeNeighbors(size_t row) {
-  for (size_t j = 0; j < cols_ - 1; ++j) {
+  for (size_t j = 0; j + 1 < cols_; ++j) {
     int left_set = sets_.at(row, j);
     int right_set = sets_.at(row, j + 1);
     if (left_set != right_set) {
@@ -85,8 +85,24 @@ void MazeEllerGenerator::initFirstRow() {
 }
 
 void MazeEllerGenerator::initLastRow() {
+  if (rows_ == 1) {
+    for (size_t j = 0; j + 1 < cols_; ++j) {
+      bottom_walls_.at(0, j) = 1;
+      int left_set = sets_.at(0, j);
+      int right_set = sets_.at(0, j + 1);
+      if (left_set != right_set) {
+        right_walls_.at(0, j) = 0;
+        mergeSets(0, left_set, right_set);
+      } else {
+        right_walls_.at(0, j) = 1;
+      }
+    }
+    bottom_walls_.at(0, cols_ - 1) = 1;
+    right_walls_.at(0, cols_ - 1) = 1;
+    return;
+  }
   assignSets(rows_ - 1);
-  for (size_t j = 0; j < cols_ - 1; ++j) {
+  for (size_t j = 0; j + 1 < cols_; ++j) {
     bottom_walls_.at(rows_ - 1, j) = 1;
     int left_set = sets_.at(rows_ - 1, j);
     int right_set = sets_.at(rows_ - 1, j + 1);
@@ -112,7 +128,7 @@ Maze MazeEllerGenerator::generateMaze(size_t i, size_t j) {
 
   initFirstRow();
 
-  for (size_t k = 0; k < rows_ - 1; ++k) {
+  for (size_t k = 0; k + 1 < rows_; ++k) {
     if (k > 0)
       assignSets(k);
     mergeNeighbors(k);
