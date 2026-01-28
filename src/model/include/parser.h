@@ -1,5 +1,5 @@
-#ifndef PARSER_H_
-#define PARSER_H_
+#ifndef MODEL_INCLUDE_PARSER_H_
+#define MODEL_INCLUDE_PARSER_H_
 
 #include <exception>
 #include <fstream>
@@ -27,4 +27,4 @@ public:
   std::pair<vector<vector<int>>, vector<vector<int>>> parseMazeFile();
 };
 
-#endif // PARSER_H_
+#endif // MODEL_INCLUDE_PARSER_H_
