@@ -3,12 +3,7 @@
 
 #include "matrix.h"
 #include "maze.h"
-
-struct Point {
-  size_t i, j;
-  bool operator==(const Point &oth) const { return i == oth.i && j == oth.j; }
-  bool operator!=(const Point &oth) const { return i != oth.i || j != oth.j; }
-};
+#include "point.h"
 
 using Path = std::vector<Point>;
 
