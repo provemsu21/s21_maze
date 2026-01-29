@@ -3,16 +3,16 @@
 #include <string>
 #include <utility>
 
-Parser::Parser(const std::string &filepath) {
+BaseParser::BaseParser(const std::string &filepath) {
   is_.open(filepath, std::ios::in);
   if (!is_.is_open()) {
     throw std::runtime_error("Cannot open file " + filepath);
   }
 }
 
-Parser::~Parser() { is_.close(); }
+BaseParser::~BaseParser() { is_.close(); }
 
-std::string Parser::getNextNonEmptyLine() {
+std::string BaseParser::getNextNonEmptyLine() {
   std::string line;
   while (std::getline(is_, line)) {
     line.erase(0, line.find_first_not_of(" \t\r\n"));
@@ -23,7 +23,7 @@ std::string Parser::getNextNonEmptyLine() {
   throw std::runtime_error("Unexpected end of file");
 }
 
-vector<int> Parser::parseLine(const std::string &line, bool check_values) {
+vector<int> BaseParser::parseLine(const std::string &line, bool check_values) {
   std::vector<int> row;
   std::istringstream iss(line);
   int val;
@@ -44,7 +44,7 @@ vector<int> Parser::parseLine(const std::string &line, bool check_values) {
   return row;
 }
 
-std::pair<int, int> Parser::parseMatrixSize() {
+std::pair<int, int> BaseParser::parseMatrixSize() {
   std::pair<int, int> size;
   std::string line = getNextNonEmptyLine();
   std::vector<int> values = parseLine(line, false);
@@ -58,7 +58,7 @@ std::pair<int, int> Parser::parseMatrixSize() {
   return size;
 }
 
-std::vector<std::vector<int>> Parser::parseMatrix(int rows, int cols) {
+std::vector<std::vector<int>> BaseParser::parseMatrix(int rows, int cols) {
   std::vector<std::vector<int>> matrix;
   matrix.reserve(rows);
   for (int i = 0; i < rows; ++i) {
@@ -77,11 +77,19 @@ std::vector<std::vector<int>> Parser::parseMatrix(int rows, int cols) {
 }
 
 std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>>
-Parser::parseMazeFile() {
+MazeParser::parseMazeFile() {
   auto [rows, cols] = parseMatrixSize();
 
   auto right_walls = parseMatrix(rows, cols);
   auto bottom_walls = parseMatrix(rows, cols);
 
   return {right_walls, bottom_walls};
+}
+
+vector<vector<int>> CaveParser::parseCaveFile() {
+  auto [rows, cols] = parseMatrixSize();
+
+  auto cave = parseMatrix(rows, cols);
+
+  return cave;
 }

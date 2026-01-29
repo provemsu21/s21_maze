@@ -1,11 +1,7 @@
 #include "../include/cave.h"
-#include "../include/point.h"
 #include <random>
 
-Cave::Cave(size_t rows, size_t cols, int aliveFact, int deathFact,
-           int spawnFact)
-    : cave_(rows, cols), aliveFactor_(aliveFact), deathFactor_(deathFact),
-      spawnFactor_(spawnFact) {
+void Cave::validate() {
   if (aliveFactor_ < min_factor_ || aliveFactor_ > max_factor_) {
     throw std::invalid_argument("Alive factor must be in range [0, 7]. Got: " +
                                 std::to_string(aliveFactor_));
@@ -21,8 +17,26 @@ Cave::Cave(size_t rows, size_t cols, int aliveFact, int deathFact,
         "Spawn factor must be in range [10, 90]. Got: " +
         std::to_string(spawnFactor_));
   }
+}
 
+Cave::Cave(size_t rows, size_t cols, int aliveFact, int deathFact,
+           int spawnFact)
+    : cave_(rows, cols), aliveFactor_(aliveFact), deathFactor_(deathFact),
+      spawnFactor_(spawnFact) {
+  validate();
   startCaveInit();
+}
+
+Cave::Cave(const Matrix<int> &cave, int aliveFact, int deathFact, int spawnFact)
+    : cave_(cave), aliveFactor_(aliveFact), deathFactor_(deathFact),
+      spawnFactor_(spawnFact) {
+  validate();
+}
+
+Cave::Cave(Matrix<int> &&cave, int aliveFact, int deathFact, int spawnFact)
+    : cave_(std::move(cave)), aliveFactor_(aliveFact), deathFactor_(deathFact),
+      spawnFactor_(spawnFact) {
+  validate();
 }
 
 bool Cave::spawnCell() {

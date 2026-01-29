@@ -11,7 +11,7 @@
 class MazeLoader {
 public:
   Maze loadMazeFromFile(const std::string &filepath) {
-    Parser parser(filepath);
+    MazeParser parser(filepath);
     auto [right_walls_vec, bottom_walls_vec] = parser.parseMazeFile();
 
     size_t rows = right_walls_vec.size();
