@@ -1,13 +1,11 @@
 #ifndef CONTROLLER_CONTROLLER_H_
 #define CONTROLLER_CONTROLLER_H_
 
-#include "../model/include/cave.h"
-#include "../model/include/maze.h"
-#include "../model/include/point.h"
-#include <optional>
-#include <string>
+#include <memory>
+#include <vector>
 
-enum class UserAction;
+class Model;
+struct Point;
 
 using Path = std::vector<Point>;
 
@@ -32,27 +30,28 @@ private:
   static constexpr int CAVE_WALL_THICKNESS = 2;
   static constexpr int CAVE_SOLUTION_LINE_WIDTH = 1;
 
+  std::unique_ptr<Model> model_;
+
   RenderParams maze_render_params_;
   RenderParams cave_render_params_;
 
-  Path currentPath_;
-
-  std::optional<Maze> maze_;
-  std::optional<Cave> cave_;
-
 public:
-  void calculateMazeRenderParams();
+  explicit Controller(std::unique_ptr<Model> model);
   void loadMazeFromFile(const std::string &filepath);
   void saveMazeToFile(const std::string &filepath);
   void generateMaze(size_t i, size_t j);
   void solveMaze(const Point &start, const Point &end);
 
-  void calculateCaveRenderParams();
   void loadCaveFromFile(const std::string &filepath);
   void saveCaveToFile(const std::string &filepath);
   void generateCave(size_t i, size_t j, int aliveFact, int deathFact,
                     int spawnFact);
   void updateCave();
+
+  const Path &getSolutionPath();
+
+  void calculateMazeRenderParams();
+  void calculateCaveRenderParams();
 
   const RenderParams &getMazeRenderParams() const {
     return maze_render_params_;
@@ -60,7 +59,6 @@ public:
   const RenderParams &getCaveRenderParams() const {
     return cave_render_params_;
   }
-  const Path &getCurrentPath() const { return currentPath_; }
 };
 
 #endif // CONTROLLER_CONTROLLER_H_

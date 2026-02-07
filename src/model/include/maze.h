@@ -29,8 +29,8 @@ public:
     return bottom_walls_.at(i, j) == 1;
   }
 
-  size_t getRows() const { return right_walls_.getRows(); }
-  size_t getCols() const { return right_walls_.getCols(); }
+  const size_t getRows() const { return right_walls_.getRows(); }
+  const size_t getCols() const { return right_walls_.getCols(); }
 };
 
 #endif // MODEL_INCLUDE_MAZE_H_
