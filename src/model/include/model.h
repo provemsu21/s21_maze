@@ -1,13 +1,13 @@
 #ifndef MODEL_INCLUDE_MODEL_H_
 #define MODEL_INCLUDE_MODEL_H_
 
+#include "point.h"
 #include <memory>
 #include <string>
 #include <vector>
 
 class Maze;
 class Cave;
-struct Point;
 
 using Path = std::vector<Point>;
 
