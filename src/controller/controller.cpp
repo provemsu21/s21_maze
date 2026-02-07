@@ -9,12 +9,14 @@ Controller::Controller(std::unique_ptr<Model> model)
 
 void Controller::loadMazeFromFile(const std::string &filepath) {
   model_->loadMazeFromFile(filepath);
+  calculateMazeRenderParams();
 }
 void Controller::saveMazeToFile(const std::string &filepath) {
   model_->saveMazeToFile(filepath);
 }
 void Controller::generateMaze(size_t i, size_t j) {
   model_->generateMaze(i, j);
+  calculateMazeRenderParams();
 }
 void Controller::solveMaze(const Point &start, const Point &end) {
   model_->solveMaze(start, end);
@@ -48,6 +50,7 @@ void Controller::calculateCaveRenderParams() {
 
 void Controller::loadCaveFromFile(const std::string &filepath) {
   model_->loadCaveFromFile(filepath);
+  calculateCaveRenderParams();
 }
 
 void Controller::saveCaveToFile(const std::string &filepath) {
@@ -57,6 +60,7 @@ void Controller::saveCaveToFile(const std::string &filepath) {
 void Controller::generateCave(size_t i, size_t j, int aliveFact, int deathFact,
                               int spawnFact) {
   model_->generateCave(i, j, aliveFact, deathFact, spawnFact);
+  calculateCaveRenderParams();
 }
 
 void Controller::updateCave() { model_->updateCave(); }
