@@ -4,8 +4,7 @@
 #include "../model/include/model.h"
 #include <memory>
 
-Controller::Controller(std::unique_ptr<Model> model)
-    : model_(std::move(model)) {}
+Controller::Controller(Model *model) : model_(model) {}
 
 void Controller::loadMazeFromFile(const std::string &filepath) {
   model_->loadMazeFromFile(filepath);

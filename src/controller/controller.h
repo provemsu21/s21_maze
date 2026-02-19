@@ -30,13 +30,13 @@ private:
   static constexpr int CAVE_WALL_THICKNESS = 2;
   static constexpr int CAVE_SOLUTION_LINE_WIDTH = 1;
 
-  std::unique_ptr<Model> model_;
+  Model *model_;
 
   RenderParams maze_render_params_;
   RenderParams cave_render_params_;
 
 public:
-  explicit Controller(std::unique_ptr<Model> model);
+  explicit Controller(Model *model);
   void loadMazeFromFile(const std::string &filepath);
   void saveMazeToFile(const std::string &filepath);
   void generateMaze(size_t i, size_t j);
