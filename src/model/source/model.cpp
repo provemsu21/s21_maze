@@ -60,3 +60,5 @@ void Model::updateCave() {
 }
 
 void Model::resetSolutionPath() { curSolutionPath_.clear(); }
+
+Model::~Model() = default;

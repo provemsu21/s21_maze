@@ -38,6 +38,8 @@ public:
 
   bool hasMaze() const { return maze_.get() != nullptr; }
   bool hasCave() const { return cave_.get() != nullptr; }
+
+  ~Model();
 };
 
 #endif // MODEL_INCLUDE_MODEL_H_
