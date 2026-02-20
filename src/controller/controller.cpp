@@ -64,6 +64,8 @@ void Controller::generateCave(size_t i, size_t j, int aliveFact, int deathFact,
 
 void Controller::updateCave() { model_->updateCave(); }
 
+const Path &Controller::getSolutionPath() { return model_->getSolutionPath(); }
+
 bool Controller::hasMaze() const { return model_->hasMaze(); }
 bool Controller::hasCave() const { return model_->hasCave(); }
 
