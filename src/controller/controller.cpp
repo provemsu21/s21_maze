@@ -66,3 +66,6 @@ void Controller::updateCave() { model_->updateCave(); }
 
 bool Controller::hasMaze() const { return model_->hasMaze(); }
 bool Controller::hasCave() const { return model_->hasCave(); }
+
+const Maze *Controller::getMaze() const { return model_->getMaze(); }
+const Cave *Controller::getCave() const { return model_->getCave(); }

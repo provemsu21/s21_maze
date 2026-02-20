@@ -4,6 +4,8 @@
 #include <memory>
 #include <vector>
 
+class Maze;
+class Cave;
 class Model;
 struct Point;
 
@@ -62,6 +64,9 @@ public:
 
   bool hasMaze() const;
   bool hasCave() const;
+
+  const Maze *getMaze() const;
+  const Cave *getCave() const;
 
   int getMazeWindowWidth() const { return MAZE_WINDOW_WIDTH; }
   int getMazeWindowHeight() const { return MAZE_WINDOW_HEIGHT; }
