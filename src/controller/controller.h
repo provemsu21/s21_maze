@@ -27,8 +27,8 @@ private:
 
   static constexpr int CAVE_WINDOW_WIDTH = 500;
   static constexpr int CAVE_WINDOW_HEIGHT = 500;
-  static constexpr int CAVE_WALL_THICKNESS = 2;
-  static constexpr int CAVE_SOLUTION_LINE_WIDTH = 1;
+  static constexpr int CAVE_WALL_THICKNESS = 0;
+  static constexpr int CAVE_SOLUTION_LINE_WIDTH = 0;
 
   Model *model_;
 
@@ -59,6 +59,16 @@ public:
   const RenderParams &getCaveRenderParams() const {
     return cave_render_params_;
   }
+
+  int getMazeWindowWidth() const { return MAZE_WINDOW_WIDTH; }
+  int getMazeWindowHeight() const { return MAZE_WINDOW_HEIGHT; }
+  int getMazeWallThickness() const { return MAZE_WALL_THICKNESS; }
+  int getMazeSolutionLineWidth() const { return MAZE_SOLUTION_LINE_WIDTH; }
+
+  int getCaveWindowWidth() const { return CAVE_WINDOW_WIDTH; }
+  int getCaveWindowHeight() const { return CAVE_WINDOW_HEIGHT; }
+  int getCaveWallThickness() const { return CAVE_WALL_THICKNESS; }
+  int getCaveSolutionLineWidth() const { return CAVE_SOLUTION_LINE_WIDTH; }
 };
 
 #endif // CONTROLLER_CONTROLLER_H_
