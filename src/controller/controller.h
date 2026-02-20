@@ -32,7 +32,7 @@ private:
 
   Model *model_;
 
-  RenderParams maze_render_params_;
+  RenderParams maze_render_params_; // TODO
   RenderParams cave_render_params_;
 
 public:
@@ -59,6 +59,9 @@ public:
   const RenderParams &getCaveRenderParams() const {
     return cave_render_params_;
   }
+
+  bool hasMaze() const;
+  bool hasCave() const;
 
   int getMazeWindowWidth() const { return MAZE_WINDOW_WIDTH; }
   int getMazeWindowHeight() const { return MAZE_WINDOW_HEIGHT; }

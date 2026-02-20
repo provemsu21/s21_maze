@@ -63,3 +63,6 @@ void Controller::generateCave(size_t i, size_t j, int aliveFact, int deathFact,
 }
 
 void Controller::updateCave() { model_->updateCave(); }
+
+bool Controller::hasMaze() const { return model_->hasMaze(); }
+bool Controller::hasCave() const { return model_->hasCave(); }
