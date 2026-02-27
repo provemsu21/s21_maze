@@ -28,10 +28,16 @@ add_library(view
     view/source/maze/MazeWidget.cpp
     view/source/maze/MazeControlPanel.cpp
     view/source/maze/MazeWindow.cpp
+    view/source/cave/CaveWidget.cpp
+    view/source/cave/CaveControlPanel.cpp
+    view/source/cave/CaveWindow.cpp
     view/include/mainwindow.h
     view/include/maze/MazeWidget.h
     view/include/maze/MazeControlPanel.h
     view/include/maze/MazeWindow.h
+    view/include/cave/CaveWidget.h
+    view/include/cave/CaveControlPanel.h
+    view/include/cave/CaveWindow.h
 )
 target_include_directories(view PUBLIC view/include)
 set_target_properties(view PROPERTIES AUTOMOC ON)

@@ -5,7 +5,6 @@
 #include "QtWidgets/qboxlayout.h"
 #include "QtWidgets/qpushbutton.h"
 #include "QtWidgets/qwidget.h"
-#include "maze/MazeWindow.h"
 #include <QMainWindow>
 #include <QPushButton>
 #include <QVBoxLayout>
@@ -13,7 +12,7 @@
 
 class Controller;
 class MazeWindow;
-class CaveWidget;
+class CaveWindow;
 
 class MainWindow : public QMainWindow {
   Q_OBJECT;
@@ -28,6 +27,7 @@ private:
   QVBoxLayout *vbox_;
 
   MazeWindow *mazeWindow_ = nullptr;
+  CaveWindow *caveWidget_ = nullptr;
 
   void setupUI();
 

@@ -13,6 +13,8 @@ HEADERS += model/include/cave.h \
            model/include/point.h \
            controller/controller.h \
            view/include/mainwindow.h \
+           view/include/cave/CaveWindow.h \
+           view/include/cave/CaveControlPanel.h \
            view/include/cave/CaveWidget.h \
            view/include/maze/MazeWidget.h \
            view/include/maze/MazeControlPanel.h \
@@ -25,6 +27,8 @@ SOURCES += main.cpp \
            model/source/parser.cpp \
            controller/controller.cpp \
            view/source/mainwindow.cpp \
+           view/source/cave/CaveWindow.cpp \
+           view/source/cave/CaveControlPanel.cpp \
            view/source/cave/CaveWidget.cpp \
            view/source/maze/MazeWidget.cpp \
            view/source/maze/MazeControlPanel.cpp \

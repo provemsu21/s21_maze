@@ -1,6 +1,6 @@
 #include "../include/mainwindow.h"
 #include "../../controller/controller.h"
-#include "../include/cave/CaveWidget.h"
+#include "../include/cave/CaveWindow.h"
 #include "../include/maze/MazeWindow.h"
 #include "QtWidgets/qboxlayout.h"
 #include "QtWidgets/qpushbutton.h"
@@ -41,6 +41,13 @@ void MainWindow::onMazeBtnClicked() {
   mazeWindow_->activateWindow();
 }
 
-void MainWindow::onCaveBtnClicked() {}
+void MainWindow::onCaveBtnClicked() {
+  if (!caveWidget_) {
+    caveWidget_ = new CaveWindow(controller_, this);
+  }
+  caveWidget_->show();
+  caveWidget_->raise();
+  caveWidget_->activateWindow();
+}
 
 void MainWindow::onExitBtnClicked() { close(); }
