@@ -11,13 +11,13 @@ class MazeWidget;
 class MazeWindow : public QMainWindow {
   Q_OBJECT
 
-public:
+ public:
   explicit MazeWindow(Controller *controller, QWidget *parent = nullptr);
 
-private:
+ private:
   Controller *controller_;
   MazeWidget *maze_widget_;
   MazeControlPanel *maze_ctrl_panel_;
 };
 
-#endif // VIEW_MAZE_MAZEWINDOW_H_
+#endif  // VIEW_MAZE_MAZEWINDOW_H_

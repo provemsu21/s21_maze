@@ -1,10 +1,11 @@
 #ifndef MODEL_INCLUDE_MODEL_H_
 #define MODEL_INCLUDE_MODEL_H_
 
-#include "point.h"
 #include <memory>
 #include <string>
 #include <vector>
+
+#include "point.h"
 
 class Maze;
 class Cave;
@@ -16,13 +17,13 @@ using Path = std::vector<Point>;
 /// @details Владеет объектами Maze и Cave через unique_ptr.
 ///          Все операции с лабиринтом сбрасывают текущий путь решения.
 class Model {
-private:
+ private:
   std::unique_ptr<Maze> maze_;
   std::unique_ptr<Cave> cave_;
 
   Path curSolutionPath_;
 
-public:
+ public:
   void loadMazeFromFile(const std::string &filepath);
   void saveMazeToFile(const std::string &filepath);
   void generateMaze(size_t i, size_t j);
@@ -46,4 +47,4 @@ public:
   ~Model();
 };
 
-#endif // MODEL_INCLUDE_MODEL_H_
+#endif  // MODEL_INCLUDE_MODEL_H_

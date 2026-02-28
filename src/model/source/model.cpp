@@ -1,4 +1,7 @@
 #include "../include/model.h"
+
+#include <memory>
+
 #include "../include/cave.h"
 #include "../include/cave_services.h"
 #include "../include/maze.h"
@@ -6,7 +9,6 @@
 #include "../include/maze_services.h"
 #include "../include/maze_solver.h"
 #include "../include/point.h"
-#include <memory>
 
 void Model::loadMazeFromFile(const std::string &filepath) {
   MazeLoader loader;
@@ -15,8 +17,7 @@ void Model::loadMazeFromFile(const std::string &filepath) {
 }
 
 void Model::saveMazeToFile(const std::string &filepath) {
-  if (maze_.get() == nullptr)
-    return;
+  if (maze_.get() == nullptr) return;
   MazeSaver saver;
   saver.saveMazeToFile(*maze_.get(), filepath);
 }
@@ -28,8 +29,7 @@ void Model::generateMaze(size_t i, size_t j) {
 }
 
 void Model::solveMaze(const Point &start, const Point &end) {
-  if (maze_.get() == nullptr)
-    return;
+  if (maze_.get() == nullptr) return;
   MazeSolver solver(*maze_.get());
   Path path = solver.solveMaze(start, end);
   curSolutionPath_ = path;
@@ -41,8 +41,7 @@ void Model::loadCaveFromFile(const std::string &filepath) {
 }
 
 void Model::saveCaveToFile(const std::string &filepath) {
-  if (cave_.get() == nullptr)
-    return;
+  if (cave_.get() == nullptr) return;
   CaveSaver saver;
   saver.saveCaveToFile(*cave_.get(), filepath);
 }
@@ -54,8 +53,7 @@ void Model::generateCave(size_t i, size_t j, int aliveFact, int deathFact,
 }
 
 void Model::updateCave() {
-  if (cave_.get() == nullptr)
-    return;
+  if (cave_.get() == nullptr) return;
   cave_->updateCave();
 }
 

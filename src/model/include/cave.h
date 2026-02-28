@@ -8,7 +8,7 @@
 ///          Правила обновления учитывают 8 соседей; выход за границу
 ///          считается живым соседом.
 class Cave {
-private:
+ private:
   Matrix<int> cave_;
 
   static constexpr int min_factor_ = 0;
@@ -28,7 +28,7 @@ private:
   bool isCellAlive(size_t i, size_t j);
   void startCaveInit();
 
-public:
+ public:
   Cave(size_t rows, size_t cols, int aliveFact, int deathFact, int spawnFact);
   Cave(const Matrix<int> &cave, int aliveFact, int deathFact, int spawnFact);
   Cave(Matrix<int> &&cave, int aliveFact, int deathFact, int spawnFact);
@@ -42,4 +42,4 @@ public:
   size_t getCols() const { return cave_.getCols(); }
 };
 
-#endif // MODEL_INCLUDE_CAVE_H_
+#endif  // MODEL_INCLUDE_CAVE_H_

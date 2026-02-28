@@ -1,10 +1,11 @@
 #include "../../include/maze/MazeWidget.h"
-#include "../../../controller/controller.h"
-#include "../../../model/include/maze.h"
-#include "../../../model/include/point.h"
 
 #include <QPainter>
 #include <QPen>
+
+#include "../../../controller/controller.h"
+#include "../../../model/include/maze.h"
+#include "../../../model/include/point.h"
 
 MazeWidget::MazeWidget(Controller *ctrl, QWidget *parent)
     : QWidget(parent), ctrl_(ctrl) {

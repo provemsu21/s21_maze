@@ -12,20 +12,20 @@ class Controller;
 class MazeControlPanel : public QWidget {
   Q_OBJECT
 
-public:
+ public:
   explicit MazeControlPanel(Controller *ctrl, QWidget *parent = nullptr);
 
-signals:
+ signals:
   void mazeUpdated();
   void mazeSolved();
 
-private slots:
+ private slots:
   void onGenerateClicked();
   void onLoadClicked();
   void onSaveClicked();
   void onSolveClicked();
 
-private:
+ private:
   void setupUI();
 
   Controller *ctrl_;
@@ -44,4 +44,4 @@ private:
   QSpinBox *solEndColsSpin_;
 };
 
-#endif // VIEW_INCLUDE_MAZE_MAZECONTROLPANEL_H_
+#endif  // VIEW_INCLUDE_MAZE_MAZECONTROLPANEL_H_

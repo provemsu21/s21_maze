@@ -1,6 +1,7 @@
+#include <gtest/gtest.h>
+
 #include "../model/include/cave.h"
 #include "../model/include/matrix.h"
-#include <gtest/gtest.h>
 
 static void ExpectOnlyBinaryValues(const Cave &cave) {
   for (size_t i = 0; i < cave.getRows(); ++i) {
@@ -146,8 +147,7 @@ TEST_F(CaveTest, ConstructorFromConstMatrix_DataPreserved) {
   Matrix<int> m = MakeMatrix(3, 3, 1);
   Cave cave(m, 3, 4, 50);
   for (size_t i = 0; i < 3; ++i)
-    for (size_t j = 0; j < 3; ++j)
-      EXPECT_EQ(cave.getCave().at(i, j), 1);
+    for (size_t j = 0; j < 3; ++j) EXPECT_EQ(cave.getCave().at(i, j), 1);
 }
 
 TEST_F(CaveTest, ConstructorFromConstMatrix_InvalidAliveFactor) {
@@ -184,8 +184,7 @@ TEST_F(CaveTest, ConstructorFromMoveMatrix_DataPreserved) {
   Matrix<int> m = MakeMatrix(3, 3, 1);
   Cave cave(std::move(m), 3, 4, 50);
   for (size_t i = 0; i < 3; ++i)
-    for (size_t j = 0; j < 3; ++j)
-      EXPECT_EQ(cave.getCave().at(i, j), 1);
+    for (size_t j = 0; j < 3; ++j) EXPECT_EQ(cave.getCave().at(i, j), 1);
 }
 
 TEST_F(CaveTest, ConstructorFromMoveMatrix_InvalidAliveFactor) {
@@ -321,11 +320,9 @@ TEST_F(CaveTest, UpdateCave_AllAlive_DeathFactor7_NoDeath) {
 TEST_F(CaveTest, UpdateCave_StableState_AllOnes_ZeroDeathFactor) {
   Matrix<int> m = MakeMatrix(6, 6, 1);
   Cave cave(m, 3, 0, 50);
-  for (int step = 0; step < 50; ++step)
-    cave.updateCave();
+  for (int step = 0; step < 50; ++step) cave.updateCave();
   for (size_t i = 0; i < 6; ++i)
-    for (size_t j = 0; j < 6; ++j)
-      EXPECT_EQ(cave.getCave().at(i, j), 1);
+    for (size_t j = 0; j < 6; ++j) EXPECT_EQ(cave.getCave().at(i, j), 1);
 }
 
 TEST_F(CaveTest, UpdateCave_1x1_AliveCell_StaysAlive) {
@@ -369,8 +366,7 @@ TEST_F(CaveTest, GetCave_ReturnsCopy) {
   Matrix<int> copy1 = cave.getCave();
   Matrix<int> copy2 = cave.getCave();
   for (size_t i = 0; i < 3; ++i)
-    for (size_t j = 0; j < 3; ++j)
-      EXPECT_EQ(copy1.at(i, j), copy2.at(i, j));
+    for (size_t j = 0; j < 3; ++j) EXPECT_EQ(copy1.at(i, j), copy2.at(i, j));
 }
 
 TEST_F(CaveTest, StressTest_ManyUpdates_50x50) {

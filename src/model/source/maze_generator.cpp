@@ -1,4 +1,5 @@
 #include "../include/maze_generator.h"
+
 #include <cstddef>
 #include <map>
 #include <random>
@@ -129,8 +130,7 @@ Maze MazeEllerGenerator::generateMaze(size_t i, size_t j) {
   initFirstRow();
 
   for (size_t k = 0; k + 1 < rows_; ++k) {
-    if (k > 0)
-      assignSets(k);
+    if (k > 0) assignSets(k);
     mergeNeighbors(k);
     createDownPass(k);
   }

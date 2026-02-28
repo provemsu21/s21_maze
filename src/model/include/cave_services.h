@@ -1,15 +1,16 @@
 #ifndef MODEL_INCLUDE_CAVE_SERVICES_H_
 #define MODEL_INCLUDE_CAVE_SERVICES_H_
 
-#include "cave.h"
-#include "matrix.h"
-#include "parser.h"
 #include <fstream>
 #include <string>
 #include <type_traits>
 
+#include "cave.h"
+#include "matrix.h"
+#include "parser.h"
+
 class CaveLoader {
-public:
+ public:
   Cave loadCaveFromFile(const std::string &filepath) {
     CaveParser parser(filepath);
     auto cave_vec = parser.parseCaveFile();
@@ -26,7 +27,7 @@ public:
 };
 
 class CaveSaver {
-private:
+ private:
   void writeMatrix(std::ofstream &os, const Matrix<int> &matrix) {
     size_t rows = matrix.getRows();
     size_t cols = matrix.getCols();
@@ -41,7 +42,7 @@ private:
     }
   }
 
-public:
+ public:
   void saveCaveToFile(const Cave &cave, const std::string &filepath) {
     std::ofstream os(filepath, std::ios::out);
     if (!os.is_open()) {
@@ -59,4 +60,4 @@ public:
   }
 };
 
-#endif // MODEL_INCLUDE_CAVE_SERVICES_H_
+#endif  // MODEL_INCLUDE_CAVE_SERVICES_H_

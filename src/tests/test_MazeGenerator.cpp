@@ -1,10 +1,12 @@
-#include "../model/include/maze_generator.h"
 #include <gtest/gtest.h>
+
 #include <queue>
 #include <set>
 
+#include "../model/include/maze_generator.h"
+
 class MazeGeneratorTest : public ::testing::Test {
-protected:
+ protected:
   MazeEllerGenerator generator;
 };
 

@@ -1,12 +1,13 @@
 #include "../../include/cave/CaveWindow.h"
-#include "../../include/cave/CaveControlPanel.h"
-#include "../../include/cave/CaveWidget.h"
+
 #include <QHBoxLayout>
 #include <QWidget>
 
+#include "../../include/cave/CaveControlPanel.h"
+#include "../../include/cave/CaveWidget.h"
+
 CaveWindow::CaveWindow(Controller *ctrl, QWidget *parent)
     : QMainWindow(parent), controller_(ctrl) {
-
   setWindowTitle("Cave");
   setFixedSize(850, 550);
 

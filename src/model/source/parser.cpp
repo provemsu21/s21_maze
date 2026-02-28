@@ -1,4 +1,5 @@
 #include "../include/parser.h"
+
 #include <sstream>
 #include <string>
 #include <utility>
@@ -17,8 +18,7 @@ std::string BaseParser::getNextNonEmptyLine() {
   while (std::getline(is_, line)) {
     line.erase(0, line.find_first_not_of(" \t\r\n"));
     line.erase(line.find_last_not_of(" \t\r\n") + 1);
-    if (!line.empty())
-      return line;
+    if (!line.empty()) return line;
   }
   throw std::runtime_error("Unexpected end of file");
 }

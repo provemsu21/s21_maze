@@ -7,11 +7,11 @@
 /// @details Стена закодирована как 1, отсутствие — 0.
 ///          Внешние границы всегда имеют стены.
 class Maze {
-private:
+ private:
   Matrix<int> right_walls_;
   Matrix<int> bottom_walls_;
 
-public:
+ public:
   Maze(const Matrix<int> &r_walls, const Matrix<int> &b_walls)
       : right_walls_(r_walls), bottom_walls_(b_walls) {}
 
@@ -36,4 +36,4 @@ public:
   size_t getCols() const { return right_walls_.getCols(); }
 };
 
-#endif // MODEL_INCLUDE_MAZE_H_
+#endif  // MODEL_INCLUDE_MAZE_H_

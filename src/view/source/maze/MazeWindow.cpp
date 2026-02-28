@@ -1,4 +1,5 @@
 #include "../../include/maze/MazeWindow.h"
+
 #include "../../include/maze/MazeControlPanel.h"
 #include "../../include/maze/MazeWidget.h"
 #include "QtWidgets/qboxlayout.h"

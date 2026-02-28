@@ -10,4 +10,4 @@ struct Point {
   bool operator!=(const Point &oth) const { return i != oth.i || j != oth.j; }
 };
 
-#endif // MODEL_INCLUDE_POINT_H_
+#endif  // MODEL_INCLUDE_POINT_H_

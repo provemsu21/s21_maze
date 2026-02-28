@@ -1,15 +1,16 @@
 #ifndef MODEL_INCLUDE_MAZE_SERVICES_H_
 #define MODEL_INCLUDE_MAZE_SERVICES_H_
 
-#include "matrix.h"
-#include "maze.h"
-#include "parser.h"
 #include <fstream>
 #include <string>
 #include <type_traits>
 
+#include "matrix.h"
+#include "maze.h"
+#include "parser.h"
+
 class MazeLoader {
-public:
+ public:
   Maze loadMazeFromFile(const std::string &filepath) {
     MazeParser parser(filepath);
     auto [right_walls_vec, bottom_walls_vec] = parser.parseMazeFile();
@@ -27,7 +28,7 @@ public:
 };
 
 class MazeSaver {
-private:
+ private:
   void writeMatrix(std::ofstream &os, const Matrix<int> &matrix) {
     size_t rows = matrix.getRows();
     size_t cols = matrix.getCols();
@@ -42,7 +43,7 @@ private:
     }
   }
 
-public:
+ public:
   void saveMazeToFile(const Maze &maze, const std::string &filepath) {
     std::ofstream os(filepath, std::ios::out);
     if (!os.is_open()) {
@@ -62,4 +63,4 @@ public:
   }
 };
 
-#endif // MODEL_INCLUDE_MAZE_SERVICES_H_
+#endif  // MODEL_INCLUDE_MAZE_SERVICES_H_

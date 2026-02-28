@@ -14,7 +14,7 @@ using std::vector;
 /// @details Файл содержит строку «rows cols», затем одну или несколько матриц
 ///          из нулей и единиц, разделённых пустыми строками.
 class BaseParser {
-protected:
+ protected:
   std::ifstream is_;
 
   std::string getNextNonEmptyLine();
@@ -24,7 +24,7 @@ protected:
 
   explicit BaseParser(const std::string &filepath);
 
-public:
+ public:
   BaseParser() = delete;
 
   virtual ~BaseParser();
@@ -32,16 +32,16 @@ public:
 
 /// @brief Парсер файла лабиринта (две матрицы: правые и нижние стены).
 class MazeParser : public BaseParser {
-public:
+ public:
   explicit MazeParser(const std::string &filepath) : BaseParser(filepath) {}
   std::pair<vector<vector<int>>, vector<vector<int>>> parseMazeFile();
 };
 
 /// @brief Парсер файла пещеры (одна матрица 0/1).
 class CaveParser : public BaseParser {
-public:
+ public:
   explicit CaveParser(const std::string &filepath) : BaseParser(filepath) {}
   vector<vector<int>> parseCaveFile();
 };
 
-#endif // MODEL_INCLUDE_PARSER_H_
+#endif  // MODEL_INCLUDE_PARSER_H_

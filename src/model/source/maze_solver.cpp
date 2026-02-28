@@ -1,21 +1,22 @@
 #include "../include/maze_solver.h"
+
 #include <queue>
 
 bool MazeSolver::isValidMove(size_t from_row, size_t from_col, size_t to_row,
                              size_t to_col) const {
-  if (to_col == from_col + 1 && to_row == from_row) { // right
+  if (to_col == from_col + 1 && to_row == from_row) {  // right
     return !maze_.hasRightWall(from_row, from_col);
   }
 
-  if (to_col + 1 == from_col && to_row == from_row) { // left
+  if (to_col + 1 == from_col && to_row == from_row) {  // left
     return !maze_.hasRightWall(to_row, to_col);
   }
 
-  if (to_row == from_row + 1 && to_col == from_col) { // down
+  if (to_row == from_row + 1 && to_col == from_col) {  // down
     return !maze_.hasBottomWall(from_row, from_col);
   }
 
-  if (to_row + 1 == from_row && to_col == from_col) { // up
+  if (to_row + 1 == from_row && to_col == from_col) {  // up
     return !maze_.hasBottomWall(to_row, to_col);
   }
 
@@ -64,7 +65,7 @@ Path MazeSolver::solveMaze(const Point &start, const Point &end) const {
       return reconstructPath(parent, start, end);
     }
 
-    for (int k = 0; k < 4; ++k) { // WASD
+    for (int k = 0; k < 4; ++k) {  // WASD
       int new_row = static_cast<int>(current.i) + row_direction[k];
       int new_col = static_cast<int>(current.j) + col_direction[k];
 

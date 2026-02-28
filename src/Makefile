@@ -107,6 +107,7 @@ clang:
 		    model/include/*.h \
 		    controller/*.cpp \
 		    controller/*.h \
+			tests/*.cpp \
 		    view/source/**/*.cpp \
 		    view/include/**/*.h \
 		    main.cpp
@@ -118,4 +119,5 @@ clang-fix:
 		    controller/*.h \
 		    view/source/**/*.cpp \
 		    view/include/**/*.h \
+            tests/*.cpp \
 		    main.cpp

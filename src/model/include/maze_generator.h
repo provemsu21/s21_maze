@@ -8,7 +8,7 @@
 /// @details Идеальный лабиринт — между любыми двумя ячейками существует
 ///          ровно один путь. Алгоритм строит лабиринт построчно за O(n*m).
 class MazeEllerGenerator {
-private:
+ private:
   size_t rows_, cols_;
   Matrix<int> right_walls_;
   Matrix<int> bottom_walls_;
@@ -23,8 +23,8 @@ private:
   void initFirstRow();
   void initLastRow();
 
-public:
+ public:
   Maze generateMaze(size_t i, size_t j);
 };
 
-#endif // MODEL_INCLUDE_MAZE_GENERATOR_H_
+#endif  // MODEL_INCLUDE_MAZE_GENERATOR_H_

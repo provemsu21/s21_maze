@@ -11,13 +11,13 @@ class CaveWidget;
 class CaveWindow : public QMainWindow {
   Q_OBJECT
 
-public:
+ public:
   explicit CaveWindow(Controller *controller, QWidget *parent = nullptr);
 
-private:
+ private:
   Controller *controller_;
   CaveWidget *cave_widget_;
   CaveControlPanel *cave_ctrl_panel_;
 };
 
-#endif // VIEW_CAVE_CAVEWINDOW_H_
+#endif  // VIEW_CAVE_CAVEWINDOW_H_

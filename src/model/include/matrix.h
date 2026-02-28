@@ -7,8 +7,9 @@
 
 /// @brief Двумерная матрица фиксированного максимального размера 50x50.
 /// @tparam T Тип элементов матрицы.
-template <typename T> class Matrix {
-private:
+template <typename T>
+class Matrix {
+ private:
   static constexpr size_t MAX_N_SIZE_ = 50;
   static constexpr size_t MAX_M_SIZE_ = 50;
 
@@ -17,16 +18,15 @@ private:
   size_t n_ = 10;
   size_t m_ = 10;
 
-public:
+ public:
   Matrix() = default;
   explicit Matrix(std::vector<std::vector<T>> &&data, size_t n, size_t m)
       : matrix_(std::move(data)), n_(n), m_(m) {
-
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
     }
   }
-  Matrix(size_t n, size_t m) : n_(n), m_(m) { // MyObj
+  Matrix(size_t n, size_t m) : n_(n), m_(m) {  // MyObj
     if (n_ > MAX_N_SIZE_ || m_ > MAX_M_SIZE_) {
       throw std::out_of_range("Invalid Maze's size. (N or M bigger than 50)");
     }
@@ -93,4 +93,4 @@ public:
   size_t getCols() const { return m_; }
 };
 
-#endif // MODEL_INCLUDE_MATRIX_H_
+#endif  // MODEL_INCLUDE_MATRIX_H_

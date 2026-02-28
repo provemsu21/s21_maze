@@ -1,9 +1,11 @@
 #include "../../include/cave/CaveWidget.h"
-#include "../../../controller/controller.h"
-#include "../../../model/include/cave.h"
+
 #include <QBrush>
 #include <QPainter>
 #include <QPen>
+
+#include "../../../controller/controller.h"
+#include "../../../model/include/cave.h"
 
 CaveWidget::CaveWidget(Controller *ctrl, QWidget *parent)
     : QWidget(parent), ctrl_(ctrl) {

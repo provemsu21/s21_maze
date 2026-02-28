@@ -25,7 +25,7 @@ struct RenderParams {
 /// @details Пересчитывает RenderParams при каждом изменении данных.
 ///          Окно отрисовки фиксировано: 500×500 пикселей.
 class Controller {
-private:
+ private:
   static constexpr int MAZE_WINDOW_WIDTH = 500;
   static constexpr int MAZE_WINDOW_HEIGHT = 500;
   static constexpr int MAZE_WALL_THICKNESS = 2;
@@ -38,10 +38,10 @@ private:
 
   Model *model_;
 
-  RenderParams maze_render_params_; // TODO
+  RenderParams maze_render_params_;  // TODO
   RenderParams cave_render_params_;
 
-public:
+ public:
   explicit Controller(Model *model);
   void loadMazeFromFile(const std::string &filepath);
   void saveMazeToFile(const std::string &filepath);
@@ -83,4 +83,4 @@ public:
   int getCaveSolutionLineWidth() const { return CAVE_SOLUTION_LINE_WIDTH; }
 };
 
-#endif // CONTROLLER_CONTROLLER_H_
+#endif  // CONTROLLER_CONTROLLER_H_

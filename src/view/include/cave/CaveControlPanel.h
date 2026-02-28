@@ -14,13 +14,13 @@ class Controller;
 class CaveControlPanel : public QWidget {
   Q_OBJECT
 
-public:
+ public:
   explicit CaveControlPanel(Controller *ctrl, QWidget *parent = nullptr);
 
-signals:
+ signals:
   void caveUpdated();
 
-private slots:
+ private slots:
   void onGenerateClicked();
   void onLoadClicked();
   void onSaveClicked();
@@ -28,7 +28,7 @@ private slots:
   void onAutoToggled();
   void onTimerTick();
 
-private:
+ private:
   void setupUI();
 
   Controller *ctrl_;
@@ -51,4 +51,4 @@ private:
   bool autoRunning_ = false;
 };
 
-#endif // VIEW_INCLUDE_CAVE_CAVECONTROLPANEL_H_
+#endif  // VIEW_INCLUDE_CAVE_CAVECONTROLPANEL_H_

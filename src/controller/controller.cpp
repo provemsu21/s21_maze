@@ -1,8 +1,10 @@
 #include "controller.h"
+
+#include <memory>
+
 #include "../model/include/cave.h"
 #include "../model/include/maze.h"
 #include "../model/include/model.h"
-#include <memory>
 
 Controller::Controller(Model *model) : model_(model) {}
 
@@ -22,8 +24,7 @@ void Controller::solveMaze(const Point &start, const Point &end) {
 }
 
 void Controller::calculateMazeRenderParams() {
-  if (!model_->hasMaze())
-    return;
+  if (!model_->hasMaze()) return;
   maze_render_params_.cellWidth =
       MAZE_WINDOW_WIDTH / model_->getMaze()->getCols();
   maze_render_params_.cellHeight =
@@ -35,8 +36,7 @@ void Controller::calculateMazeRenderParams() {
 }
 
 void Controller::calculateCaveRenderParams() {
-  if (!model_->hasCave())
-    return;
+  if (!model_->hasCave()) return;
   cave_render_params_.cellWidth =
       CAVE_WINDOW_WIDTH / model_->getCave()->getCols();
   cave_render_params_.cellHeight =

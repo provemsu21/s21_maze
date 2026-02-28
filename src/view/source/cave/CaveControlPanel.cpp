@@ -1,5 +1,5 @@
 #include "../../include/cave/CaveControlPanel.h"
-#include "../../../controller/controller.h"
+
 #include <QFileDialog>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -10,6 +10,8 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <exception>
+
+#include "../../../controller/controller.h"
 
 CaveControlPanel::CaveControlPanel(Controller *ctrl, QWidget *parent)
     : QWidget(parent), ctrl_(ctrl) {
@@ -139,8 +141,7 @@ void CaveControlPanel::onGenerateClicked() {
 void CaveControlPanel::onLoadClicked() {
   QString path =
       QFileDialog::getOpenFileName(this, "Open Cave", "", "Text Files (*.txt)");
-  if (path.isEmpty())
-    return;
+  if (path.isEmpty()) return;
 
   try {
     ctrl_->loadCaveFromFile(path.toStdString());
@@ -153,8 +154,7 @@ void CaveControlPanel::onLoadClicked() {
 void CaveControlPanel::onSaveClicked() {
   QString path =
       QFileDialog::getSaveFileName(this, "Save Cave", "", "Text Files (*.txt)");
-  if (path.isEmpty())
-    return;
+  if (path.isEmpty()) return;
 
   try {
     ctrl_->saveCaveToFile(path.toStdString());
@@ -164,8 +164,7 @@ void CaveControlPanel::onSaveClicked() {
 }
 
 void CaveControlPanel::onStepClicked() {
-  if (!ctrl_->hasCave())
-    return;
+  if (!ctrl_->hasCave()) return;
 
   ctrl_->updateCave();
 
@@ -174,7 +173,6 @@ void CaveControlPanel::onStepClicked() {
 
 void CaveControlPanel::onAutoToggled() {
   if (!autoRunning_) {
-
     autoRunning_ = true;
     autoBtn_->setText(tr("Stop Auto"));
 
@@ -189,7 +187,6 @@ void CaveControlPanel::onAutoToggled() {
 }
 
 void CaveControlPanel::onTimerTick() {
-
   if (!ctrl_->hasCave()) {
     timer_->stop();
     autoRunning_ = false;

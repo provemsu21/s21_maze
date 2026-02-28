@@ -1,9 +1,10 @@
-#include "../model/include/maze_generator.h"
-#include "../model/include/maze_solver.h"
 #include <gtest/gtest.h>
 
+#include "../model/include/maze_generator.h"
+#include "../model/include/maze_solver.h"
+
 class MazeSolverTest : public ::testing::Test {
-protected:
+ protected:
   void SetUp() override {
     Matrix<int> right_walls(3, 3, 0);
     Matrix<int> bottom_walls(3, 3, 0);

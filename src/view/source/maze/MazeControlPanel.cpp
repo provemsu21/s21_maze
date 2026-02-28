@@ -1,12 +1,5 @@
 #include "../../include/maze/MazeControlPanel.h"
-#include "../../../controller/controller.h"
-#include "../../../model/include/point.h"
-#include "QtWidgets/qboxlayout.h"
-#include "QtWidgets/qfiledialog.h"
-#include "QtWidgets/qgroupbox.h"
-#include "QtWidgets/qmessagebox.h"
-#include "QtWidgets/qspinbox.h"
-#include "QtWidgets/qwidget.h"
+
 #include <QDebug>
 #include <QFileDialog>
 #include <QGroupBox>
@@ -17,6 +10,15 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 #include <exception>
+
+#include "../../../controller/controller.h"
+#include "../../../model/include/point.h"
+#include "QtWidgets/qboxlayout.h"
+#include "QtWidgets/qfiledialog.h"
+#include "QtWidgets/qgroupbox.h"
+#include "QtWidgets/qmessagebox.h"
+#include "QtWidgets/qspinbox.h"
+#include "QtWidgets/qwidget.h"
 
 MazeControlPanel::MazeControlPanel(Controller *ctrl, QWidget *parent)
     : QWidget(parent), ctrl_(ctrl) {
@@ -144,8 +146,7 @@ void MazeControlPanel::onGenerateClicked() {
 void MazeControlPanel::onLoadClicked() {
   QString path =
       QFileDialog::getOpenFileName(this, "Open Maze", "", "Text Files (*.txt)");
-  if (path.isEmpty())
-    return;
+  if (path.isEmpty()) return;
   try {
     ctrl_->loadMazeFromFile(path.toStdString());
     emit mazeUpdated();
@@ -157,8 +158,7 @@ void MazeControlPanel::onLoadClicked() {
 void MazeControlPanel::onSaveClicked() {
   QString path =
       QFileDialog::getSaveFileName(this, "Save Maze", "", "Text Files (*.txt)");
-  if (path.isEmpty())
-    return;
+  if (path.isEmpty()) return;
   try {
     ctrl_->saveMazeToFile(path.toStdString());
   } catch (std::exception &e) {

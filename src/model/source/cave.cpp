@@ -1,4 +1,5 @@
 #include "../include/cave.h"
+
 #include <random>
 #include <stdexcept>
 
@@ -22,20 +23,26 @@ void Cave::validate() {
 
 Cave::Cave(size_t rows, size_t cols, int aliveFact, int deathFact,
            int spawnFact)
-    : cave_(rows, cols), aliveFactor_(aliveFact), deathFactor_(deathFact),
+    : cave_(rows, cols),
+      aliveFactor_(aliveFact),
+      deathFactor_(deathFact),
       spawnFactor_(spawnFact) {
   validate();
   startCaveInit();
 }
 
 Cave::Cave(const Matrix<int> &cave, int aliveFact, int deathFact, int spawnFact)
-    : cave_(cave), aliveFactor_(aliveFact), deathFactor_(deathFact),
+    : cave_(cave),
+      aliveFactor_(aliveFact),
+      deathFactor_(deathFact),
       spawnFactor_(spawnFact) {
   validate();
 }
 
 Cave::Cave(Matrix<int> &&cave, int aliveFact, int deathFact, int spawnFact)
-    : cave_(std::move(cave)), aliveFactor_(aliveFact), deathFactor_(deathFact),
+    : cave_(std::move(cave)),
+      aliveFactor_(aliveFact),
+      deathFactor_(deathFact),
       spawnFactor_(spawnFact) {
   validate();
 }

@@ -1,9 +1,10 @@
+#include <QApplication>
+
 #include "controller/controller.h"
 #include "model/include/cave.h"
 #include "model/include/maze.h"
 #include "model/include/model.h"
 #include "view/include/mainwindow.h"
-#include <QApplication>
 
 int main() {
   int argc = 0;
