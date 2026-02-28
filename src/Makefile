@@ -25,7 +25,7 @@ MODEL_SOURCES = model/source/maze_generator.cpp \
 INFO          = test.info
 INFO_FILTERED = test_filtered.info
 
-.PHONY: all install uninstall clean dvi dist tests gcov_report
+.PHONY: all install uninstall clean dvi dist tests gcov_report clang clang-fix
 all: $(BUILD_DIR)
 	cmake --build $(BUILD_DIR) --parallel
 
@@ -100,3 +100,22 @@ gcov_report: clean
 	    --output-file $(INFO_FILTERED) $(LCOV_FLAGS)
 	genhtml -o report $(INFO_FILTERED) $(LCOV_FLAGS)
 	open report/index.html 2>/dev/null || xdg-open report/index.html 2>/dev/null || true
+
+clang:
+	@clang-format -n -style=Google \
+		    model/source/*.cpp \
+		    model/include/*.h \
+		    controller/*.cpp \
+		    controller/*.h \
+		    view/source/**/*.cpp \
+		    view/include/**/*.h \
+		    main.cpp
+clang-fix:
+	@clang-format -i -style=Google \
+		    model/source/*.cpp \
+		    model/include/*.h \
+		    controller/*.cpp \
+		    controller/*.h \
+		    view/source/**/*.cpp \
+		    view/include/**/*.h \
+		    main.cpp
