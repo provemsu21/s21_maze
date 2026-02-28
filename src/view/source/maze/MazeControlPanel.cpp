@@ -120,22 +120,18 @@ void MazeControlPanel::onGenerateClicked() {
       size_t rows = maze->getRows();
       size_t cols = maze->getCols();
 
-      qDebug() << "=== Right Walls ===";
       for (size_t i = 0; i < rows; ++i) {
         QString row_str;
         for (size_t j = 0; j < cols; ++j) {
           row_str += maze->hasRightWall(i, j) ? "1 " : "0 ";
         }
-        qDebug() << row_str;
       }
 
-      qDebug() << "=== Bottom Walls ===";
       for (size_t i = 0; i < rows; ++i) {
         QString row_str;
         for (size_t j = 0; j < cols; ++j) {
           row_str += maze->hasBottomWall(i, j) ? "1 " : "0 ";
         }
-        qDebug() << row_str;
       }
     }
 
