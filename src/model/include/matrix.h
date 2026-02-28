@@ -1,7 +1,7 @@
 #ifndef MODEL_INCLUDE_MATRIX_H_
 #define MODEL_INCLUDE_MATRIX_H_
 
-#include <exception>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 

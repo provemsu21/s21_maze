@@ -1,5 +1,6 @@
 #include "../include/cave.h"
 #include <random>
+#include <stdexcept>
 
 void Cave::validate() {
   if (aliveFactor_ < min_factor_ || aliveFactor_ > max_factor_) {
