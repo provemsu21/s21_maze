@@ -25,6 +25,8 @@ MODEL_SOURCES = model/source/maze_generator.cpp \
 INFO          = test.info
 INFO_FILTERED = test_filtered.info
 
+UNAME := $(shell uname)
+
 .PHONY: all install uninstall clean dvi dist tests gcov_report clang clang-fix
 all: $(BUILD_DIR)
 	cmake --build $(BUILD_DIR) --parallel
@@ -44,7 +46,7 @@ uninstall:
 clean:
 	rm -rf $(BUILD_DIR) run_tests \
 	       *.gcda *.gcno *.info $(INFO_FILTERED) \
-	       report $(DIST_DIR) $(DIST_NAME).tar.gz
+	       report $(DIST_DIR) $(DIST_NAME).tar.gz docs*
 
 dvi:
 	@if command -v doxygen >/dev/null 2>&1; then \
@@ -121,3 +123,14 @@ clang-fix:
 		    view/include/**/*.h \
             tests/*.cpp \
 		    main.cpp
+
+leak-check:
+ifeq ($(UNAME), Linux)
+	valgrind --leak-check=full ./run_tests
+else
+	leaks --atExit -- ./run_tests
+endif
+
+cppcheck:
+	cppcheck --enable=all --suppress=missingIncludeSystem \
+	    --std=c++20 model/ controller/
