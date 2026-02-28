@@ -1,7 +1,7 @@
 #ifndef MODEL_INCLUDE_POINT_H_
 #define MODEL_INCLUDE_POINT_H_
 
-#include <utility>
+#include <cstddef>
 
 /// @brief Точка на сетке лабиринта/пещеры (строка, столбец).
 struct Point {
