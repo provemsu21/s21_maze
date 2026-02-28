@@ -136,3 +136,4 @@ compile_commands.json
 .qmake.stash
 test_txt_file.txt
 maze_test
+docs
