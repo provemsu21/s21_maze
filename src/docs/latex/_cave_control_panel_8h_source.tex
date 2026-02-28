@@ -1,0 +1,57 @@
+\doxysection{Cave\+Control\+Panel.\+h}
+\hypertarget{_cave_control_panel_8h_source}{}\label{_cave_control_panel_8h_source}\index{view/include/cave/CaveControlPanel.h@{view/include/cave/CaveControlPanel.h}}
+\mbox{\hyperlink{_cave_control_panel_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ VIEW\_INCLUDE\_CAVE\_CAVECONTROLPANEL\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ VIEW\_INCLUDE\_CAVE\_CAVECONTROLPANEL\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }QSpinBox;}
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }QPushButton;}
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }QTimer;}
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_controller}{Controller}};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_cave_control_panel_a551ea37131912029d316a2d83b25f444}{CaveControlPanel}}\ :\ \textcolor{keyword}{public}\ QWidget\ \{}
+\DoxyCodeLine{00015\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_cave_control_panel_a551ea37131912029d316a2d83b25f444}{CaveControlPanel}}(\mbox{\hyperlink{class_controller}{Controller}}\ *ctrl,\ QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ signals:}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_cave_control_panel_a585b7d1cc8962dc38a1ce34d0b296a05}{caveUpdated}}();}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{void}\ onGenerateClicked();}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{void}\ onLoadClicked();}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{void}\ onSaveClicked();}
+\DoxyCodeLine{00027\ \ \ \textcolor{keywordtype}{void}\ onStepClicked();}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{void}\ onAutoToggled();}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{void}\ onTimerTick();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{void}\ setupUI();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{class_controller}{Controller}}\ *ctrl\_;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ QPushButton\ *generateBtn\_;}
+\DoxyCodeLine{00037\ \ \ QPushButton\ *loadBtn\_;}
+\DoxyCodeLine{00038\ \ \ QPushButton\ *saveBtn\_;}
+\DoxyCodeLine{00039\ \ \ QPushButton\ *stepBtn\_;}
+\DoxyCodeLine{00040\ \ \ QPushButton\ *autoBtn\_;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ QSpinBox\ *genRowsSpin\_;}
+\DoxyCodeLine{00043\ \ \ QSpinBox\ *genColsSpin\_;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ QSpinBox\ *aliveFactorSpin\_;}
+\DoxyCodeLine{00046\ \ \ QSpinBox\ *deathFactorSpin\_;}
+\DoxyCodeLine{00047\ \ \ QSpinBox\ *spawnFactorSpin\_;}
+\DoxyCodeLine{00048\ \ \ QSpinBox\ *intervalSpin\_;}
+\DoxyCodeLine{00049\ \ \ QTimer\ *timer\_;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{bool}\ autoRunning\_\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ VIEW\_INCLUDE\_CAVE\_CAVECONTROLPANEL\_H\_}}
+
+\end{DoxyCode}

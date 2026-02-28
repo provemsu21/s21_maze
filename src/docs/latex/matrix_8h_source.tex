@@ -1,0 +1,100 @@
+\doxysection{matrix.\+h}
+\hypertarget{matrix_8h_source}{}\label{matrix_8h_source}\index{model/include/matrix.h@{model/include/matrix.h}}
+\mbox{\hyperlink{matrix_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MODEL\_INCLUDE\_MATRIX\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MODEL\_INCLUDE\_MATRIX\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <exception>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ MAX\_N\_SIZE\_\ =\ 50;}
+\DoxyCodeLine{00013\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ MAX\_M\_SIZE\_\ =\ 50;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ std::vector<std::vector<T>>\ matrix\_;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{size\_t}\ n\_\ =\ 10;}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{size\_t}\ m\_\ =\ 10;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_matrix_a0b4bfb821a46fb7e34ddc1307c2181b1}{Matrix}}(std::vector<std::vector<T>>\ \&\&data,\ \textcolor{keywordtype}{size\_t}\ n,\ \textcolor{keywordtype}{size\_t}\ m)}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ :\ matrix\_(std::move(data)),\ n\_(n),\ m\_(m)\ \{}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_\ >\ MAX\_N\_SIZE\_\ ||\ m\_\ >\ MAX\_M\_SIZE\_)\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Invalid\ Maze's\ size.\ (N\ or\ M\ bigger\ than\ 50)"{}});}
+\DoxyCodeLine{00027\ \ \ \ \ \}}
+\DoxyCodeLine{00028\ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \mbox{\hyperlink{class_matrix_a5e312d47792dd391cfcc0c374bf32835}{Matrix}}(\textcolor{keywordtype}{size\_t}\ n,\ \textcolor{keywordtype}{size\_t}\ m)\ :\ n\_(n),\ m\_(m)\ \{\ \textcolor{comment}{//\ MyObj}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_\ >\ MAX\_N\_SIZE\_\ ||\ m\_\ >\ MAX\_M\_SIZE\_)\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Invalid\ Maze's\ size.\ (N\ or\ M\ bigger\ than\ 50)"{}});}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ \ \ \ \ matrix\_.resize(n\_);}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&row\ :\ matrix\_)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ row.resize(m\_);}
+\DoxyCodeLine{00036\ \ \ \ \ \}}
+\DoxyCodeLine{00037\ \ \ \}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \mbox{\hyperlink{class_matrix_a4f974417327c580fc784dee2c1c68262}{Matrix}}(\textcolor{keywordtype}{size\_t}\ n,\ \textcolor{keywordtype}{size\_t}\ m,\ \textcolor{keyword}{const}\ T\ \&default\_value)\ :\ n\_(n),\ m\_(m)\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_\ >\ MAX\_N\_SIZE\_\ ||\ m\_\ >\ MAX\_M\_SIZE\_)\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Invalid\ Maze's\ size.\ (N\ or\ M\ bigger\ than\ 50)"{}});}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ matrix\_.resize(n\_,\ std::vector<T>(m\_,\ default\_value));}
+\DoxyCodeLine{00044\ \ \ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \mbox{\hyperlink{class_matrix_ab829dc851f8fcafee35a729a31457d73}{Matrix}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&other)}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ :\ matrix\_(other.matrix\_),\ n\_(other.n\_),\ m\_(other.m\_)\ \{\}}
+\DoxyCodeLine{00048\ \ \ \mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&\mbox{\hyperlink{class_matrix_af312b4bc9cf582eda34ae727b29b999b}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&other)\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ matrix\_\ =\ other.matrix\_;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ n\_\ =\ other.n\_;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ m\_\ =\ other.m\_;}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00056\ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \mbox{\hyperlink{class_matrix_a54ce5d5c00f8d62aa3337bdf82a7f756}{Matrix}}(\mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&\&other)\ noexcept}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ :\ matrix\_(std::move(other.matrix\_)),\ n\_(other.n\_),\ m\_(other.m\_)\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ other.n\_\ =\ 0;}
+\DoxyCodeLine{00061\ \ \ \ \ other.m\_\ =\ 0;}
+\DoxyCodeLine{00062\ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&\mbox{\hyperlink{class_matrix_a9158433a4e5761462b4da2ab11f4b61b}{operator=}}(\mbox{\hyperlink{class_matrix_a8f3dfbe2a101bdc58c768d315dbc1234}{Matrix}}\ \&\&other)\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ matrix\_\ =\ std::move(other.matrix\_);}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ n\_\ =\ other.n\_;}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ m\_\ =\ other.m\_;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ other.n\_\ =\ 0;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ other.m\_\ =\ 0;}
+\DoxyCodeLine{00071\ \ \ \ \ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00074\ \ \ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \mbox{\hyperlink{class_matrix_aad1e22cc8c4b843d2f7f20b01c5cd543}{\string~Matrix}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ T\ \&\mbox{\hyperlink{class_matrix_a3d55db82c7aad1d0bebe3abaf44d584f}{at}}(\textcolor{keywordtype}{size\_t}\ i,\ \textcolor{keywordtype}{size\_t}\ j)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >=\ n\_\ ||\ j\ >=\ m\_)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Index\ out\ of\ bounds"{}});}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{return}\ matrix\_[i][j];}
+\DoxyCodeLine{00083\ \ \ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \textcolor{keyword}{const}\ T\ \&\mbox{\hyperlink{class_matrix_a09736fbfb2555b3c7d78126532fb2e29}{at}}(\textcolor{keywordtype}{size\_t}\ i,\ \textcolor{keywordtype}{size\_t}\ j)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >=\ n\_\ ||\ j\ >=\ m\_)\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Index\ out\ of\ bounds"{}});}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordflow}{return}\ matrix\_[i][j];}
+\DoxyCodeLine{00090\ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_matrix_a5802a634ddc2c706d6cc2e4d974ea1be}{getRows}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ n\_;\ \}}
+\DoxyCodeLine{00093\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_matrix_aa0dae5465ada8639328e093680be9fcd}{getCols}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_;\ \}}
+\DoxyCodeLine{00094\ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MODEL\_INCLUDE\_MATRIX\_H\_}}
+
+\end{DoxyCode}

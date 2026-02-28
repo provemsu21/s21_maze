@@ -1,0 +1,106 @@
+\doxysection{Maze Class Reference}
+\hypertarget{class_maze}{}\label{class_maze}\index{Maze@{Maze}}
+
+
+Структура данных лабиринта\+: хранит правые и нижние стены ячеек.  
+
+
+
+
+{\ttfamily \#include $<$maze.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_maze_a72d2033b1aa4e37044603bb95c77f138}{Maze}} (const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&r\+\_\+walls, const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&b\+\_\+walls)
+\item 
+\mbox{\hyperlink{class_maze_a2bee84ca9e4504e7bdcb1aed0589581a}{Maze}} (\mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&\&r\+\_\+walls, \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&\&b\+\_\+walls)
+\item 
+\mbox{\hyperlink{class_maze_af059751a8bd7d8dc302247a8f4e21d77}{Maze}} (size\+\_\+t rows, size\+\_\+t cols)
+\item 
+const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \& \mbox{\hyperlink{class_maze_acc583d09cf5092a852b14e7bbb12cce8}{get\+Right\+Walls}} () const
+\item 
+const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \& \mbox{\hyperlink{class_maze_a387b8546e23e9e5ee419ea48f010b110}{get\+Bottom\+Walls}} () const
+\item 
+bool \mbox{\hyperlink{class_maze_a456050eb89911973f14bb4b08da20149}{has\+Right\+Wall}} (size\+\_\+t i, size\+\_\+t j) const
+\item 
+bool \mbox{\hyperlink{class_maze_a97d77877d61854116e4e01aac0a91912}{has\+Bottom\+Wall}} (size\+\_\+t i, size\+\_\+t j) const
+\item 
+size\+\_\+t \mbox{\hyperlink{class_maze_a0fa4665d338e19041a6d564e77c74acd}{get\+Rows}} () const
+\item 
+size\+\_\+t \mbox{\hyperlink{class_maze_a891dd38e87c1f9715a88713f171e6424}{get\+Cols}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Структура данных лабиринта\+: хранит правые и нижние стены ячеек. 
+
+Стена закодирована как 1, отсутствие — 0. Внешние границы всегда имеют стены. 
+
+\label{doc-constructors}
+\Hypertarget{class_maze_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_maze_a72d2033b1aa4e37044603bb95c77f138}\index{Maze@{Maze}!Maze@{Maze}}
+\index{Maze@{Maze}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{Maze()}{Maze()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{class_maze_a72d2033b1aa4e37044603bb95c77f138} 
+Maze\+::\+Maze (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&}]{r\+\_\+walls}{, }\item[{const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&}]{b\+\_\+walls}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_a2bee84ca9e4504e7bdcb1aed0589581a}\index{Maze@{Maze}!Maze@{Maze}}
+\index{Maze@{Maze}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{Maze()}{Maze()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{class_maze_a2bee84ca9e4504e7bdcb1aed0589581a} 
+Maze\+::\+Maze (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&\&}]{r\+\_\+walls}{, }\item[{\mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \&\&}]{b\+\_\+walls}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_af059751a8bd7d8dc302247a8f4e21d77}\index{Maze@{Maze}!Maze@{Maze}}
+\index{Maze@{Maze}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{Maze()}{Maze()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{class_maze_af059751a8bd7d8dc302247a8f4e21d77} 
+Maze\+::\+Maze (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{rows}{, }\item[{size\+\_\+t}]{cols}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_maze_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_maze_a387b8546e23e9e5ee419ea48f010b110}\index{Maze@{Maze}!getBottomWalls@{getBottomWalls}}
+\index{getBottomWalls@{getBottomWalls}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{getBottomWalls()}{getBottomWalls()}}
+{\footnotesize\ttfamily \label{class_maze_a387b8546e23e9e5ee419ea48f010b110} 
+const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \& Maze\+::get\+Bottom\+Walls (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_a891dd38e87c1f9715a88713f171e6424}\index{Maze@{Maze}!getCols@{getCols}}
+\index{getCols@{getCols}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{getCols()}{getCols()}}
+{\footnotesize\ttfamily \label{class_maze_a891dd38e87c1f9715a88713f171e6424} 
+size\+\_\+t Maze\+::get\+Cols (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_acc583d09cf5092a852b14e7bbb12cce8}\index{Maze@{Maze}!getRightWalls@{getRightWalls}}
+\index{getRightWalls@{getRightWalls}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{getRightWalls()}{getRightWalls()}}
+{\footnotesize\ttfamily \label{class_maze_acc583d09cf5092a852b14e7bbb12cce8} 
+const \mbox{\hyperlink{class_matrix}{Matrix}}$<$ int $>$ \& Maze\+::get\+Right\+Walls (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_a0fa4665d338e19041a6d564e77c74acd}\index{Maze@{Maze}!getRows@{getRows}}
+\index{getRows@{getRows}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{getRows()}{getRows()}}
+{\footnotesize\ttfamily \label{class_maze_a0fa4665d338e19041a6d564e77c74acd} 
+size\+\_\+t Maze\+::get\+Rows (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_a97d77877d61854116e4e01aac0a91912}\index{Maze@{Maze}!hasBottomWall@{hasBottomWall}}
+\index{hasBottomWall@{hasBottomWall}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{hasBottomWall()}{hasBottomWall()}}
+{\footnotesize\ttfamily \label{class_maze_a97d77877d61854116e4e01aac0a91912} 
+bool Maze\+::has\+Bottom\+Wall (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{i}{, }\item[{size\+\_\+t}]{j}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_maze_a456050eb89911973f14bb4b08da20149}\index{Maze@{Maze}!hasRightWall@{hasRightWall}}
+\index{hasRightWall@{hasRightWall}!Maze@{Maze}}
+\doxysubsubsection{\texorpdfstring{hasRightWall()}{hasRightWall()}}
+{\footnotesize\ttfamily \label{class_maze_a456050eb89911973f14bb4b08da20149} 
+bool Maze\+::has\+Right\+Wall (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{i}{, }\item[{size\+\_\+t}]{j}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+model/include/\mbox{\hyperlink{maze_8h}{maze.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,116 @@
+\doxysection{Base\+Parser Class Reference}
+\hypertarget{class_base_parser}{}\label{class_base_parser}\index{BaseParser@{BaseParser}}
+
+
+Базовый класс парсера текстовых файлов с матрицами.  
+
+
+
+
+{\ttfamily \#include $<$parser.\+h$>$}
+
+Inheritance diagram for Base\+Parser\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_base_parser}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_base_parser_a6507ced74ede90a5b077e4ada88edb04}{Base\+Parser}} ()=delete
+\item 
+virtual \mbox{\hyperlink{class_base_parser_a41509d9c82c81c6a1c22ca9b013bc8cf}{\texorpdfstring{$\sim$}{\string~}\+Base\+Parser}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_base_parser_a41a480b5c5a1af4e5b0d5065748fa08e}{get\+Next\+Non\+Empty\+Line}} ()
+\item 
+vector$<$ int $>$ \mbox{\hyperlink{class_base_parser_a6d40a0b8cdc740d1a6a9d96bef89efe6}{parse\+Line}} (const std\+::string \&line, bool check\+\_\+values=true)
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_base_parser_a7300a360332465da80eb549051b8c83d}{parse\+Matrix}} (int rows, int cols)
+\item 
+std\+::pair$<$ int, int $>$ \mbox{\hyperlink{class_base_parser_a47f168f87b7de2301f55650cd4e75720}{parse\+Matrix\+Size}} ()
+\item 
+\mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{Base\+Parser}} (const std\+::string \&filepath)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ifstream \mbox{\hyperlink{class_base_parser_a71a31d52e696e21c2d5c733a4cc6505f}{is\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Базовый класс парсера текстовых файлов с матрицами. 
+
+Файл содержит строку «rows cols», затем одну или несколько матриц из нулей и единиц, разделённых пустыми строками. 
+
+\label{doc-constructors}
+\Hypertarget{class_base_parser_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}\index{BaseParser@{BaseParser}!BaseParser@{BaseParser}}
+\index{BaseParser@{BaseParser}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{BaseParser()}{BaseParser()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_base_parser_addd7b966fd46f6409b09b51eb456aec0} 
+Base\+Parser\+::\+Base\+Parser (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}, {\ttfamily [protected]}}
+
+\Hypertarget{class_base_parser_a6507ced74ede90a5b077e4ada88edb04}\index{BaseParser@{BaseParser}!BaseParser@{BaseParser}}
+\index{BaseParser@{BaseParser}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{BaseParser()}{BaseParser()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_base_parser_a6507ced74ede90a5b077e4ada88edb04} 
+Base\+Parser\+::\+Base\+Parser (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{class_base_parser_a41509d9c82c81c6a1c22ca9b013bc8cf}\index{BaseParser@{BaseParser}!````~BaseParser@{\texorpdfstring{$\sim$}{\string~}BaseParser}}
+\index{````~BaseParser@{\texorpdfstring{$\sim$}{\string~}BaseParser}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BaseParser()}{\string~BaseParser()}}
+{\footnotesize\ttfamily \label{class_base_parser_a41509d9c82c81c6a1c22ca9b013bc8cf} 
+Base\+Parser\+::\texorpdfstring{$\sim$}{\string~}\+Base\+Parser (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_base_parser_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_base_parser_a41a480b5c5a1af4e5b0d5065748fa08e}\index{BaseParser@{BaseParser}!getNextNonEmptyLine@{getNextNonEmptyLine}}
+\index{getNextNonEmptyLine@{getNextNonEmptyLine}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{getNextNonEmptyLine()}{getNextNonEmptyLine()}}
+{\footnotesize\ttfamily \label{class_base_parser_a41a480b5c5a1af4e5b0d5065748fa08e} 
+std\+::string Base\+Parser\+::get\+Next\+Non\+Empty\+Line (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_base_parser_a6d40a0b8cdc740d1a6a9d96bef89efe6}\index{BaseParser@{BaseParser}!parseLine@{parseLine}}
+\index{parseLine@{parseLine}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{parseLine()}{parseLine()}}
+{\footnotesize\ttfamily \label{class_base_parser_a6d40a0b8cdc740d1a6a9d96bef89efe6} 
+vector$<$ int $>$ Base\+Parser\+::parse\+Line (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{line}{, }\item[{bool}]{check\+\_\+values}{ = {\ttfamily true}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_base_parser_a7300a360332465da80eb549051b8c83d}\index{BaseParser@{BaseParser}!parseMatrix@{parseMatrix}}
+\index{parseMatrix@{parseMatrix}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{parseMatrix()}{parseMatrix()}}
+{\footnotesize\ttfamily \label{class_base_parser_a7300a360332465da80eb549051b8c83d} 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ Base\+Parser\+::parse\+Matrix (\begin{DoxyParamCaption}\item[{int}]{rows}{, }\item[{int}]{cols}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_base_parser_a47f168f87b7de2301f55650cd4e75720}\index{BaseParser@{BaseParser}!parseMatrixSize@{parseMatrixSize}}
+\index{parseMatrixSize@{parseMatrixSize}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{parseMatrixSize()}{parseMatrixSize()}}
+{\footnotesize\ttfamily \label{class_base_parser_a47f168f87b7de2301f55650cd4e75720} 
+std\+::pair$<$ int, int $>$ Base\+Parser\+::parse\+Matrix\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_base_parser_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_base_parser_a71a31d52e696e21c2d5c733a4cc6505f}\index{BaseParser@{BaseParser}!is\_@{is\_}}
+\index{is\_@{is\_}!BaseParser@{BaseParser}}
+\doxysubsubsection{\texorpdfstring{is\_}{is\_}}
+{\footnotesize\ttfamily \label{class_base_parser_a71a31d52e696e21c2d5c733a4cc6505f} 
+std\+::ifstream Base\+Parser\+::is\+\_\+\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+model/include/\mbox{\hyperlink{parser_8h}{parser.\+h}}\item 
+model/source/\mbox{\hyperlink{parser_8cpp}{parser.\+cpp}}\end{DoxyCompactItemize}

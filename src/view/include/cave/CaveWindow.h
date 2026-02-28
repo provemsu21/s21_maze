@@ -7,6 +7,7 @@ class Controller;
 class CaveControlPanel;
 class CaveWidget;
 
+/// @brief Окно пещеры: объединяет виджет отрисовки и панель управления.
 class CaveWindow : public QMainWindow {
   Q_OBJECT
 

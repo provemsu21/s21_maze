@@ -1,0 +1,29 @@
+\doxysection{maze\+\_\+solver.\+h}
+\hypertarget{maze__solver_8h_source}{}\label{maze__solver_8h_source}\index{model/include/maze\_solver.h@{model/include/maze\_solver.h}}
+\mbox{\hyperlink{maze__solver_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MODEL\_INCLUDE\_MAZE\_SOLVER\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MODEL\_INCLUDE\_MAZE\_SOLVER\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{matrix_8h}{matrix.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{maze_8h}{maze.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{point_8h}{point.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{using\ }\mbox{\hyperlink{maze__solver_8h_a9d3431806db638c35cb3ff2738f95ae4}{Path}}\ =\ std::vector<Point>;}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_maze_solver_a92fff9c5e95b07c517c317a13d7f5e94}{MazeSolver}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_maze}{Maze}}\ \&maze\_;}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{bool}\ isValidMove(\textcolor{keywordtype}{size\_t}\ from\_row,\ \textcolor{keywordtype}{size\_t}\ from\_col,\ \textcolor{keywordtype}{size\_t}\ to\_row,}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ to\_col)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00018\ \ \ \mbox{\hyperlink{maze__solver_8h_a9d3431806db638c35cb3ff2738f95ae4}{Path}}\ reconstructPath(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_matrix}{Matrix<Point>}}\ \&parent,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_point}{Point}}\ \&start,}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_point}{Point}}\ \&end)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_maze_solver_a92fff9c5e95b07c517c317a13d7f5e94}{MazeSolver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_maze}{Maze}}\ \&maze)\ :\ maze\_(maze)\ \{\}}
+\DoxyCodeLine{00023\ \ \ \mbox{\hyperlink{maze__solver_8h_a9d3431806db638c35cb3ff2738f95ae4}{Path}}\ \mbox{\hyperlink{class_maze_solver_ad61f95ab4344205f912a1247cc5a03a4}{solveMaze}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_point}{Point}}\ \&start,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_point}{Point}}\ \&end)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MODEL\_INCLUDE\_MAZE\_SOLVER\_H\_}}
+
+\end{DoxyCode}

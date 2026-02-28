@@ -14,6 +14,10 @@ class Controller;
 class MazeWindow;
 class CaveWindow;
 
+/// @brief Главное окно приложения — точка входа в UI.
+/// @details Содержит три кнопки: открыть окно лабиринта,
+///          открыть окно пещеры, выйти из приложения.
+///          Дочерние окна создаются лениво при первом открытии.
 class MainWindow : public QMainWindow {
   Q_OBJECT;
 

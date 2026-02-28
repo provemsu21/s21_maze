@@ -1,0 +1,243 @@
+\doxysection{Controller Class Reference}
+\hypertarget{class_controller}{}\label{class_controller}\index{Controller@{Controller}}
+
+
+Слой контроллера (MVC)\+: связывает модель и представление.  
+
+
+
+
+{\ttfamily \#include $<$controller.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_controller_aa3ca66cfc1e32af3f9b7563acf494277}{Controller}} (\mbox{\hyperlink{class_model}{Model}} \texorpdfstring{$\ast$}{*}model)
+\item 
+void \mbox{\hyperlink{class_controller_aea1a53d2160eea527eeb899d1187fb18}{load\+Maze\+From\+File}} (const std\+::string \&filepath)
+\item 
+void \mbox{\hyperlink{class_controller_a590d0a4fd5d0b936eb914a196359641b}{save\+Maze\+To\+File}} (const std\+::string \&filepath)
+\item 
+void \mbox{\hyperlink{class_controller_a70fc4505b80cb3159b8cc5c8e1d4a297}{generate\+Maze}} (size\+\_\+t i, size\+\_\+t j)
+\item 
+void \mbox{\hyperlink{class_controller_a5434c246706963dca944f05f3deebab3}{solve\+Maze}} (const \mbox{\hyperlink{struct_point}{Point}} \&start, const \mbox{\hyperlink{struct_point}{Point}} \&end)
+\item 
+void \mbox{\hyperlink{class_controller_aa52c89217b4586c2838cee8cc476b19d}{load\+Cave\+From\+File}} (const std\+::string \&filepath)
+\item 
+void \mbox{\hyperlink{class_controller_a012e4849a82bcb89e3e7bf56b06372a9}{save\+Cave\+To\+File}} (const std\+::string \&filepath)
+\item 
+void \mbox{\hyperlink{class_controller_a640975642548ad07bc86f63b0c688068}{generate\+Cave}} (size\+\_\+t i, size\+\_\+t j, int alive\+Fact, int death\+Fact, int spawn\+Fact)
+\item 
+void \mbox{\hyperlink{class_controller_ab7e56b8449b4d65bd9ec0b465bc23506}{update\+Cave}} ()
+\item 
+const \mbox{\hyperlink{controller_8h_a9d3431806db638c35cb3ff2738f95ae4}{Path}} \& \mbox{\hyperlink{class_controller_a94c92598a308aabd67a775a5ef59937f}{get\+Solution\+Path}} ()
+\item 
+void \mbox{\hyperlink{class_controller_adfca3d93173eacf70e953f05e5a501f2}{calculate\+Maze\+Render\+Params}} ()
+\item 
+void \mbox{\hyperlink{class_controller_a447a9a4db09ad4f59bc9dce9e5c636c9}{calculate\+Cave\+Render\+Params}} ()
+\item 
+const \mbox{\hyperlink{struct_render_params}{Render\+Params}} \& \mbox{\hyperlink{class_controller_a31c0e2191ed2218906518416a74f9cb9}{get\+Maze\+Render\+Params}} () const
+\item 
+const \mbox{\hyperlink{struct_render_params}{Render\+Params}} \& \mbox{\hyperlink{class_controller_a308eb8ef3ae4b1ae0b929c249d1f723a}{get\+Cave\+Render\+Params}} () const
+\item 
+bool \mbox{\hyperlink{class_controller_a426fb7704c78cd39450d7f3054bc3d38}{has\+Maze}} () const
+\item 
+bool \mbox{\hyperlink{class_controller_a2455dcf6a9858783dc20aee49f21ac11}{has\+Cave}} () const
+\item 
+const \mbox{\hyperlink{class_maze}{Maze}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_controller_a28674719a8176d30f6f74037f1755970}{get\+Maze}} () const
+\item 
+const \mbox{\hyperlink{class_cave}{Cave}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_controller_a937d717c0e2dff85ffd40210515ac432}{get\+Cave}} () const
+\item 
+int \mbox{\hyperlink{class_controller_a2933e2618e34aecf30bf2536c681827e}{get\+Maze\+Window\+Width}} () const
+\item 
+int \mbox{\hyperlink{class_controller_a147ea45b0019c934d7430f8ddb00df8d}{get\+Maze\+Window\+Height}} () const
+\item 
+int \mbox{\hyperlink{class_controller_acf82aba7f8e81c39b4beed20de6f16ed}{get\+Maze\+Wall\+Thickness}} () const
+\item 
+int \mbox{\hyperlink{class_controller_ac10960d19038d47d09ac831851fbf4cb}{get\+Maze\+Solution\+Line\+Width}} () const
+\item 
+int \mbox{\hyperlink{class_controller_ab2e56d7f87bedeab3a417c19a8b20d27}{get\+Cave\+Window\+Width}} () const
+\item 
+int \mbox{\hyperlink{class_controller_a2f9c71a0d95f24501078ce933de2eec3}{get\+Cave\+Window\+Height}} () const
+\item 
+int \mbox{\hyperlink{class_controller_a4923331b5a3b9d00fb18be2eeb114cfb}{get\+Cave\+Wall\+Thickness}} () const
+\item 
+int \mbox{\hyperlink{class_controller_ad70667811b9bfa0276569242ff2321a3}{get\+Cave\+Solution\+Line\+Width}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Слой контроллера (MVC)\+: связывает модель и представление. 
+
+Пересчитывает \doxylink{struct_render_params}{Render\+Params} при каждом изменении данных. Окно отрисовки фиксировано\+: 500×500 пикселей. 
+
+\label{doc-constructors}
+\Hypertarget{class_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_controller_aa3ca66cfc1e32af3f9b7563acf494277}\index{Controller@{Controller}!Controller@{Controller}}
+\index{Controller@{Controller}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{Controller()}{Controller()}}
+{\footnotesize\ttfamily \label{class_controller_aa3ca66cfc1e32af3f9b7563acf494277} 
+Controller\+::\+Controller (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_model}{Model}} \texorpdfstring{$\ast$}{*}}]{model}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_controller_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_controller_a447a9a4db09ad4f59bc9dce9e5c636c9}\index{Controller@{Controller}!calculateCaveRenderParams@{calculateCaveRenderParams}}
+\index{calculateCaveRenderParams@{calculateCaveRenderParams}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{calculateCaveRenderParams()}{calculateCaveRenderParams()}}
+{\footnotesize\ttfamily \label{class_controller_a447a9a4db09ad4f59bc9dce9e5c636c9} 
+void Controller\+::calculate\+Cave\+Render\+Params (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_adfca3d93173eacf70e953f05e5a501f2}\index{Controller@{Controller}!calculateMazeRenderParams@{calculateMazeRenderParams}}
+\index{calculateMazeRenderParams@{calculateMazeRenderParams}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{calculateMazeRenderParams()}{calculateMazeRenderParams()}}
+{\footnotesize\ttfamily \label{class_controller_adfca3d93173eacf70e953f05e5a501f2} 
+void Controller\+::calculate\+Maze\+Render\+Params (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a640975642548ad07bc86f63b0c688068}\index{Controller@{Controller}!generateCave@{generateCave}}
+\index{generateCave@{generateCave}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{generateCave()}{generateCave()}}
+{\footnotesize\ttfamily \label{class_controller_a640975642548ad07bc86f63b0c688068} 
+void Controller\+::generate\+Cave (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{i}{, }\item[{size\+\_\+t}]{j}{, }\item[{int}]{alive\+Fact}{, }\item[{int}]{death\+Fact}{, }\item[{int}]{spawn\+Fact}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a70fc4505b80cb3159b8cc5c8e1d4a297}\index{Controller@{Controller}!generateMaze@{generateMaze}}
+\index{generateMaze@{generateMaze}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{generateMaze()}{generateMaze()}}
+{\footnotesize\ttfamily \label{class_controller_a70fc4505b80cb3159b8cc5c8e1d4a297} 
+void Controller\+::generate\+Maze (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{i}{, }\item[{size\+\_\+t}]{j}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a937d717c0e2dff85ffd40210515ac432}\index{Controller@{Controller}!getCave@{getCave}}
+\index{getCave@{getCave}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCave()}{getCave()}}
+{\footnotesize\ttfamily \label{class_controller_a937d717c0e2dff85ffd40210515ac432} 
+const \mbox{\hyperlink{class_cave}{Cave}} \texorpdfstring{$\ast$}{*} Controller\+::get\+Cave (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_controller_a308eb8ef3ae4b1ae0b929c249d1f723a}\index{Controller@{Controller}!getCaveRenderParams@{getCaveRenderParams}}
+\index{getCaveRenderParams@{getCaveRenderParams}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCaveRenderParams()}{getCaveRenderParams()}}
+{\footnotesize\ttfamily \label{class_controller_a308eb8ef3ae4b1ae0b929c249d1f723a} 
+const \mbox{\hyperlink{struct_render_params}{Render\+Params}} \& Controller\+::get\+Cave\+Render\+Params (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_ad70667811b9bfa0276569242ff2321a3}\index{Controller@{Controller}!getCaveSolutionLineWidth@{getCaveSolutionLineWidth}}
+\index{getCaveSolutionLineWidth@{getCaveSolutionLineWidth}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCaveSolutionLineWidth()}{getCaveSolutionLineWidth()}}
+{\footnotesize\ttfamily \label{class_controller_ad70667811b9bfa0276569242ff2321a3} 
+int Controller\+::get\+Cave\+Solution\+Line\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a4923331b5a3b9d00fb18be2eeb114cfb}\index{Controller@{Controller}!getCaveWallThickness@{getCaveWallThickness}}
+\index{getCaveWallThickness@{getCaveWallThickness}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCaveWallThickness()}{getCaveWallThickness()}}
+{\footnotesize\ttfamily \label{class_controller_a4923331b5a3b9d00fb18be2eeb114cfb} 
+int Controller\+::get\+Cave\+Wall\+Thickness (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a2f9c71a0d95f24501078ce933de2eec3}\index{Controller@{Controller}!getCaveWindowHeight@{getCaveWindowHeight}}
+\index{getCaveWindowHeight@{getCaveWindowHeight}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCaveWindowHeight()}{getCaveWindowHeight()}}
+{\footnotesize\ttfamily \label{class_controller_a2f9c71a0d95f24501078ce933de2eec3} 
+int Controller\+::get\+Cave\+Window\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_ab2e56d7f87bedeab3a417c19a8b20d27}\index{Controller@{Controller}!getCaveWindowWidth@{getCaveWindowWidth}}
+\index{getCaveWindowWidth@{getCaveWindowWidth}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getCaveWindowWidth()}{getCaveWindowWidth()}}
+{\footnotesize\ttfamily \label{class_controller_ab2e56d7f87bedeab3a417c19a8b20d27} 
+int Controller\+::get\+Cave\+Window\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a28674719a8176d30f6f74037f1755970}\index{Controller@{Controller}!getMaze@{getMaze}}
+\index{getMaze@{getMaze}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMaze()}{getMaze()}}
+{\footnotesize\ttfamily \label{class_controller_a28674719a8176d30f6f74037f1755970} 
+const \mbox{\hyperlink{class_maze}{Maze}} \texorpdfstring{$\ast$}{*} Controller\+::get\+Maze (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_controller_a31c0e2191ed2218906518416a74f9cb9}\index{Controller@{Controller}!getMazeRenderParams@{getMazeRenderParams}}
+\index{getMazeRenderParams@{getMazeRenderParams}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMazeRenderParams()}{getMazeRenderParams()}}
+{\footnotesize\ttfamily \label{class_controller_a31c0e2191ed2218906518416a74f9cb9} 
+const \mbox{\hyperlink{struct_render_params}{Render\+Params}} \& Controller\+::get\+Maze\+Render\+Params (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_ac10960d19038d47d09ac831851fbf4cb}\index{Controller@{Controller}!getMazeSolutionLineWidth@{getMazeSolutionLineWidth}}
+\index{getMazeSolutionLineWidth@{getMazeSolutionLineWidth}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMazeSolutionLineWidth()}{getMazeSolutionLineWidth()}}
+{\footnotesize\ttfamily \label{class_controller_ac10960d19038d47d09ac831851fbf4cb} 
+int Controller\+::get\+Maze\+Solution\+Line\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_acf82aba7f8e81c39b4beed20de6f16ed}\index{Controller@{Controller}!getMazeWallThickness@{getMazeWallThickness}}
+\index{getMazeWallThickness@{getMazeWallThickness}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMazeWallThickness()}{getMazeWallThickness()}}
+{\footnotesize\ttfamily \label{class_controller_acf82aba7f8e81c39b4beed20de6f16ed} 
+int Controller\+::get\+Maze\+Wall\+Thickness (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a147ea45b0019c934d7430f8ddb00df8d}\index{Controller@{Controller}!getMazeWindowHeight@{getMazeWindowHeight}}
+\index{getMazeWindowHeight@{getMazeWindowHeight}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMazeWindowHeight()}{getMazeWindowHeight()}}
+{\footnotesize\ttfamily \label{class_controller_a147ea45b0019c934d7430f8ddb00df8d} 
+int Controller\+::get\+Maze\+Window\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a2933e2618e34aecf30bf2536c681827e}\index{Controller@{Controller}!getMazeWindowWidth@{getMazeWindowWidth}}
+\index{getMazeWindowWidth@{getMazeWindowWidth}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getMazeWindowWidth()}{getMazeWindowWidth()}}
+{\footnotesize\ttfamily \label{class_controller_a2933e2618e34aecf30bf2536c681827e} 
+int Controller\+::get\+Maze\+Window\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_controller_a94c92598a308aabd67a775a5ef59937f}\index{Controller@{Controller}!getSolutionPath@{getSolutionPath}}
+\index{getSolutionPath@{getSolutionPath}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{getSolutionPath()}{getSolutionPath()}}
+{\footnotesize\ttfamily \label{class_controller_a94c92598a308aabd67a775a5ef59937f} 
+const \mbox{\hyperlink{controller_8h_a9d3431806db638c35cb3ff2738f95ae4}{Path}} \& Controller\+::get\+Solution\+Path (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a2455dcf6a9858783dc20aee49f21ac11}\index{Controller@{Controller}!hasCave@{hasCave}}
+\index{hasCave@{hasCave}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{hasCave()}{hasCave()}}
+{\footnotesize\ttfamily \label{class_controller_a2455dcf6a9858783dc20aee49f21ac11} 
+bool Controller\+::has\+Cave (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_controller_a426fb7704c78cd39450d7f3054bc3d38}\index{Controller@{Controller}!hasMaze@{hasMaze}}
+\index{hasMaze@{hasMaze}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{hasMaze()}{hasMaze()}}
+{\footnotesize\ttfamily \label{class_controller_a426fb7704c78cd39450d7f3054bc3d38} 
+bool Controller\+::has\+Maze (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_controller_aa52c89217b4586c2838cee8cc476b19d}\index{Controller@{Controller}!loadCaveFromFile@{loadCaveFromFile}}
+\index{loadCaveFromFile@{loadCaveFromFile}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{loadCaveFromFile()}{loadCaveFromFile()}}
+{\footnotesize\ttfamily \label{class_controller_aa52c89217b4586c2838cee8cc476b19d} 
+void Controller\+::load\+Cave\+From\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_aea1a53d2160eea527eeb899d1187fb18}\index{Controller@{Controller}!loadMazeFromFile@{loadMazeFromFile}}
+\index{loadMazeFromFile@{loadMazeFromFile}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{loadMazeFromFile()}{loadMazeFromFile()}}
+{\footnotesize\ttfamily \label{class_controller_aea1a53d2160eea527eeb899d1187fb18} 
+void Controller\+::load\+Maze\+From\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a012e4849a82bcb89e3e7bf56b06372a9}\index{Controller@{Controller}!saveCaveToFile@{saveCaveToFile}}
+\index{saveCaveToFile@{saveCaveToFile}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{saveCaveToFile()}{saveCaveToFile()}}
+{\footnotesize\ttfamily \label{class_controller_a012e4849a82bcb89e3e7bf56b06372a9} 
+void Controller\+::save\+Cave\+To\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a590d0a4fd5d0b936eb914a196359641b}\index{Controller@{Controller}!saveMazeToFile@{saveMazeToFile}}
+\index{saveMazeToFile@{saveMazeToFile}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{saveMazeToFile()}{saveMazeToFile()}}
+{\footnotesize\ttfamily \label{class_controller_a590d0a4fd5d0b936eb914a196359641b} 
+void Controller\+::save\+Maze\+To\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_a5434c246706963dca944f05f3deebab3}\index{Controller@{Controller}!solveMaze@{solveMaze}}
+\index{solveMaze@{solveMaze}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{solveMaze()}{solveMaze()}}
+{\footnotesize\ttfamily \label{class_controller_a5434c246706963dca944f05f3deebab3} 
+void Controller\+::solve\+Maze (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_point}{Point}} \&}]{start}{, }\item[{const \mbox{\hyperlink{struct_point}{Point}} \&}]{end}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_controller_ab7e56b8449b4d65bd9ec0b465bc23506}\index{Controller@{Controller}!updateCave@{updateCave}}
+\index{updateCave@{updateCave}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{updateCave()}{updateCave()}}
+{\footnotesize\ttfamily \label{class_controller_ab7e56b8449b4d65bd9ec0b465bc23506} 
+void Controller\+::update\+Cave (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+controller/\mbox{\hyperlink{controller_8h}{controller.\+h}}\item 
+controller/\mbox{\hyperlink{controller_8cpp}{controller.\+cpp}}\end{DoxyCompactItemize}

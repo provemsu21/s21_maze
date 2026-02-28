@@ -1,0 +1,47 @@
+\doxysection{cave.\+h}
+\hypertarget{cave_8h_source}{}\label{cave_8h_source}\index{model/include/cave.h@{model/include/cave.h}}
+\mbox{\hyperlink{cave_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MODEL\_INCLUDE\_CAVE\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MODEL\_INCLUDE\_CAVE\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{matrix_8h}{matrix.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_cave_a7dd9a81e3587f6550d5198cc24257245}{Cave}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \mbox{\hyperlink{class_matrix}{Matrix<int>}}\ cave\_;}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ min\_factor\_\ =\ 0;}
+\DoxyCodeLine{00015\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ max\_factor\_\ =\ 7;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ aliveFactor\_;}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ deathFactor\_;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ min\_spawn\_factor\_\ =\ 10;}
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ max\_spawn\_factor\_\ =\ 90;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ spawnFactor\_;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{void}\ validate();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{keywordtype}{bool}\ spawnCell();}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{bool}\ isCellAlive(\textcolor{keywordtype}{size\_t}\ i,\ \textcolor{keywordtype}{size\_t}\ j);}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{void}\ startCaveInit();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{class_cave_a7dd9a81e3587f6550d5198cc24257245}{Cave}}(\textcolor{keywordtype}{size\_t}\ rows,\ \textcolor{keywordtype}{size\_t}\ cols,\ \textcolor{keywordtype}{int}\ aliveFact,\ \textcolor{keywordtype}{int}\ deathFact,\ \textcolor{keywordtype}{int}\ spawnFact);}
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{class_cave_a7dd9a81e3587f6550d5198cc24257245}{Cave}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_matrix}{Matrix<int>}}\ \&cave,\ \textcolor{keywordtype}{int}\ aliveFact,\ \textcolor{keywordtype}{int}\ deathFact,\ \textcolor{keywordtype}{int}\ spawnFact);}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{class_cave_a7dd9a81e3587f6550d5198cc24257245}{Cave}}(\mbox{\hyperlink{class_matrix}{Matrix<int>}}\ \&\&cave,\ \textcolor{keywordtype}{int}\ aliveFact,\ \textcolor{keywordtype}{int}\ deathFact,\ \textcolor{keywordtype}{int}\ spawnFact);}
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_cave_a633dee7ffb28133227b79a58d9f9b28b}{updateCave}}();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{class_matrix}{Matrix<int>}}\ \mbox{\hyperlink{class_cave_a3ee409f1994a3449ae4e7fefe15e58ab}{getCave}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ cave\_;\ \}}
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_cave_a235e636e1c13a022e8ffdc8d283ccdcd}{getAliveFactor}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ aliveFactor\_;\ \}}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_cave_a9040c0a82952567e90f7d410479393c0}{getDeathFactor}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ deathFactor\_;\ \}}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_cave_af390c137eaa74da471cee1df126c41c7}{getSpawnFactor}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ spawnFactor\_;\ \}}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_cave_a28cb1f51ad7515ed236fbbbc720c3e5e}{getRows}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ cave\_.getRows();\ \}}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_cave_a7293ff268a441f3a3db5db611b6ed4d9}{getCols}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ cave\_.getCols();\ \}}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MODEL\_INCLUDE\_CAVE\_H\_}}
+
+\end{DoxyCode}

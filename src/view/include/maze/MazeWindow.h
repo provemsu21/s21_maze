@@ -7,6 +7,7 @@ class Controller;
 class MazeControlPanel;
 class MazeWidget;
 
+/// @brief Окно лабиринта: объединяет виджет отрисовки и панель управления.
 class MazeWindow : public QMainWindow {
   Q_OBJECT
 

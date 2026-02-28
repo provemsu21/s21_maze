@@ -8,6 +8,9 @@
 
 class Controller;
 
+/// @brief Виджет отрисовки лабиринта и пути решения.
+/// @details Перерисовывается через сигнал mazeUpdated / mazeSolved
+///          из MazeControlPanel.
 class MazeWidget : public QWidget {
   Q_OBJECT
 public:

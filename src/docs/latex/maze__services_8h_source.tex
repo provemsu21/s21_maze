@@ -1,0 +1,71 @@
+\doxysection{maze\+\_\+services.\+h}
+\hypertarget{maze__services_8h_source}{}\label{maze__services_8h_source}\index{model/include/maze\_services.h@{model/include/maze\_services.h}}
+\mbox{\hyperlink{maze__services_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MODEL\_INCLUDE\_MAZE\_SERVICES\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MODEL\_INCLUDE\_MAZE\_SERVICES\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{matrix_8h}{matrix.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{maze_8h}{maze.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{parser_8h}{parser.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_maze_loader}{MazeLoader}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \mbox{\hyperlink{class_maze}{Maze}}\ \mbox{\hyperlink{class_maze_loader_a5016c368047d7c1aca6b63e905115ac1}{loadMazeFromFile}}(\textcolor{keyword}{const}\ std::string\ \&filepath)\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{class_maze_parser}{MazeParser}}\ parser(filepath);}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{auto}\ [right\_walls\_vec,\ bottom\_walls\_vec]\ =\ parser.\mbox{\hyperlink{class_maze_parser_a259c89aad3acda754e008cb60342e859}{parseMazeFile}}();}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ rows\ =\ right\_walls\_vec.size();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ cols\ =\ right\_walls\_vec[0].size();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{class_matrix}{Matrix}}\ right\_walls(std::move(right\_walls\_vec),\ rows,\ cols);}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{class_matrix}{Matrix}}\ bottom\_walls(std::move(bottom\_walls\_vec),\ rows,\ cols);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{class_maze}{Maze}}\ maze(std::move(right\_walls),\ std::move(bottom\_walls));}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{return}\ maze;}
+\DoxyCodeLine{00026\ \ \ \}}
+\DoxyCodeLine{00027\ \};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_maze_saver}{MazeSaver}}\ \{}
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{void}\ writeMatrix(std::ofstream\ \&os,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_matrix}{Matrix<int>}}\ \&matrix)\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ rows\ =\ matrix.\mbox{\hyperlink{class_matrix_a5802a634ddc2c706d6cc2e4d974ea1be}{getRows}}();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ cols\ =\ matrix.\mbox{\hyperlink{class_matrix_aa0dae5465ada8639328e093680be9fcd}{getCols}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ rows;\ ++i)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ j\ =\ 0;\ j\ <\ cols;\ ++j)\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ os\ <<\ matrix.\mbox{\hyperlink{class_matrix_a3d55db82c7aad1d0bebe3abaf44d584f}{at}}(i,\ j);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (j\ !=\ cols\ -\/\ 1)\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_maze_saver_ac051b53d6e4507fe7855863358fc7a59}{saveMazeToFile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_maze}{Maze}}\ \&maze,\ \textcolor{keyword}{const}\ std::string\ \&filepath)\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ std::ofstream\ os(filepath,\ std::ios::out);}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (!os.is\_open())\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Cannot\ open\ file\ "{}}\ +\ filepath);}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ rows\ =\ maze.\mbox{\hyperlink{class_maze_a0fa4665d338e19041a6d564e77c74acd}{getRows}}();}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ cols\ =\ maze.\mbox{\hyperlink{class_maze_a891dd38e87c1f9715a88713f171e6424}{getCols}}();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ os\ <<\ rows\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ cols\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ writeMatrix(os,\ maze.\mbox{\hyperlink{class_maze_acc583d09cf5092a852b14e7bbb12cce8}{getRightWalls}}());}
+\DoxyCodeLine{00058\ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00059\ \ \ \ \ writeMatrix(os,\ maze.\mbox{\hyperlink{class_maze_a387b8546e23e9e5ee419ea48f010b110}{getBottomWalls}}());}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ os.close();}
+\DoxyCodeLine{00062\ \ \ \}}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MODEL\_INCLUDE\_MAZE\_SERVICES\_H\_}}
+
+\end{DoxyCode}

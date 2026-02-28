@@ -11,6 +11,10 @@ class Cave;
 
 using Path = std::vector<Point>;
 
+/// @brief Слой модели (MVC): хранит состояние лабиринта, пещеры и текущего
+/// пути.
+/// @details Владеет объектами Maze и Cave через unique_ptr.
+///          Все операции с лабиринтом сбрасывают текущий путь решения.
 class Model {
 private:
   std::unique_ptr<Maze> maze_;

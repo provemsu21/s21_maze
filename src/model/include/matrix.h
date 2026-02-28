@@ -5,6 +5,8 @@
 #include <utility>
 #include <vector>
 
+/// @brief Двумерная матрица фиксированного максимального размера 50x50.
+/// @tparam T Тип элементов матрицы.
 template <typename T> class Matrix {
 private:
   static constexpr size_t MAX_N_SIZE_ = 50;

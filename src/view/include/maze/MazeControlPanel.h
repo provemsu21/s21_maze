@@ -7,6 +7,8 @@ class QSpinBox;
 class QPushButton;
 class Controller;
 
+/// @brief Панель управления лабиринтом: генерация, загрузка/сохранение,
+/// решение.
 class MazeControlPanel : public QWidget {
   Q_OBJECT
 

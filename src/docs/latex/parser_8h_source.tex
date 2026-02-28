@@ -1,0 +1,48 @@
+\doxysection{parser.\+h}
+\hypertarget{parser_8h_source}{}\label{parser_8h_source}\index{model/include/parser.h@{model/include/parser.h}}
+\mbox{\hyperlink{parser_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MODEL\_INCLUDE\_PARSER\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MODEL\_INCLUDE\_PARSER\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <exception>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{using\ }std::vector;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{BaseParser}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00018\ \ \ std::ifstream\ \mbox{\hyperlink{class_base_parser_a71a31d52e696e21c2d5c733a4cc6505f}{is\_}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ std::string\ \mbox{\hyperlink{class_base_parser_a41a480b5c5a1af4e5b0d5065748fa08e}{getNextNonEmptyLine}}();}
+\DoxyCodeLine{00021\ \ \ vector<int>\ \mbox{\hyperlink{class_base_parser_a6d40a0b8cdc740d1a6a9d96bef89efe6}{parseLine}}(\textcolor{keyword}{const}\ std::string\ \&line,\ \textcolor{keywordtype}{bool}\ check\_values\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00022\ \ \ std::vector<std::vector<int>>\ \mbox{\hyperlink{class_base_parser_a7300a360332465da80eb549051b8c83d}{parseMatrix}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols);}
+\DoxyCodeLine{00023\ \ \ std::pair<int,\ int>\ \mbox{\hyperlink{class_base_parser_a47f168f87b7de2301f55650cd4e75720}{parseMatrixSize}}();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_base_parser_a6507ced74ede90a5b077e4ada88edb04}{BaseParser}}(\textcolor{keyword}{const}\ std::string\ \&filepath);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \mbox{\hyperlink{class_base_parser_a6507ced74ede90a5b077e4ada88edb04}{BaseParser}}()\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_base_parser_a41509d9c82c81c6a1c22ca9b013bc8cf}{\string~BaseParser}}();}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_maze_parser_afb461dc547a331e4fbe28876ae395e78}{MazeParser}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{BaseParser}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_maze_parser_afb461dc547a331e4fbe28876ae395e78}{MazeParser}}(\textcolor{keyword}{const}\ std::string\ \&filepath)\ :\ \mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{BaseParser}}(filepath)\ \{\}}
+\DoxyCodeLine{00037\ \ \ std::pair<vector<vector<int>>,\ vector<vector<int>>>\ \mbox{\hyperlink{class_maze_parser_a259c89aad3acda754e008cb60342e859}{parseMazeFile}}();}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_cave_parser_af70e8e20ffa21567ee428f8a482a823d}{CaveParser}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{BaseParser}}\ \{}
+\DoxyCodeLine{00042\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00043\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_cave_parser_af70e8e20ffa21567ee428f8a482a823d}{CaveParser}}(\textcolor{keyword}{const}\ std::string\ \&filepath)\ :\ \mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{BaseParser}}(filepath)\ \{\}}
+\DoxyCodeLine{00044\ \ \ vector<vector<int>>\ \mbox{\hyperlink{class_cave_parser_a6b07978e62595b440fac495a9acb254b}{parseCaveFile}}();}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MODEL\_INCLUDE\_PARSER\_H\_}}
+
+\end{DoxyCode}

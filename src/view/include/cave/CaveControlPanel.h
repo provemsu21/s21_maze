@@ -8,6 +8,9 @@ class QPushButton;
 class QTimer;
 class Controller;
 
+/// @brief Панель управления пещерой: генерация, загрузка/сохранение, симуляция.
+/// @details Поддерживает ручной пошаговый режим и автоматический
+///          с настраиваемым интервалом (50–10000 мс).
 class CaveControlPanel : public QWidget {
   Q_OBJECT
 

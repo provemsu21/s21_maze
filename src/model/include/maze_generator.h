@@ -4,6 +4,9 @@
 #include "matrix.h"
 #include "maze.h"
 
+/// @brief Генератор идеального лабиринта алгоритмом Эллера.
+/// @details Идеальный лабиринт — между любыми двумя ячейками существует
+///          ровно один путь. Алгоритм строит лабиринт построчно за O(n*m).
 class MazeEllerGenerator {
 private:
   size_t rows_, cols_;

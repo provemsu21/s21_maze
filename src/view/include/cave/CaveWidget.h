@@ -8,6 +8,9 @@
 
 class Controller;
 
+/// @brief Виджет отрисовки пещеры.
+/// @details Живые ячейки (1) — чёрные, мёртвые (0) — белые.
+///          Фон по умолчанию чёрный.
 class CaveWidget : public QWidget {
   Q_OBJECT
 public:

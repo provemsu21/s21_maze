@@ -1,0 +1,81 @@
+\doxysection{Maze\+Parser Class Reference}
+\hypertarget{class_maze_parser}{}\label{class_maze_parser}\index{MazeParser@{MazeParser}}
+
+
+Парсер файла лабиринта (две матрицы\+: правые и нижние стены).  
+
+
+
+
+{\ttfamily \#include $<$parser.\+h$>$}
+
+Inheritance diagram for Maze\+Parser\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_maze_parser}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_maze_parser_afb461dc547a331e4fbe28876ae395e78}{Maze\+Parser}} (const std\+::string \&filepath)
+\item 
+std\+::pair$<$ vector$<$ vector$<$ int $>$ $>$, vector$<$ vector$<$ int $>$ $>$ $>$ \mbox{\hyperlink{class_maze_parser_a259c89aad3acda754e008cb60342e859}{parse\+Maze\+File}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_base_parser}{Base\+Parser}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_base_parser_a6507ced74ede90a5b077e4ada88edb04}{Base\+Parser}} ()=delete
+\item 
+virtual \mbox{\hyperlink{class_base_parser_a41509d9c82c81c6a1c22ca9b013bc8cf}{\texorpdfstring{$\sim$}{\string~}\+Base\+Parser}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_base_parser}{Base\+Parser}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_base_parser_a41a480b5c5a1af4e5b0d5065748fa08e}{get\+Next\+Non\+Empty\+Line}} ()
+\item 
+vector$<$ int $>$ \mbox{\hyperlink{class_base_parser_a6d40a0b8cdc740d1a6a9d96bef89efe6}{parse\+Line}} (const std\+::string \&line, bool check\+\_\+values=true)
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_base_parser_a7300a360332465da80eb549051b8c83d}{parse\+Matrix}} (int rows, int cols)
+\item 
+std\+::pair$<$ int, int $>$ \mbox{\hyperlink{class_base_parser_a47f168f87b7de2301f55650cd4e75720}{parse\+Matrix\+Size}} ()
+\item 
+\mbox{\hyperlink{class_base_parser_addd7b966fd46f6409b09b51eb456aec0}{Base\+Parser}} (const std\+::string \&filepath)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_base_parser}{Base\+Parser}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ifstream \mbox{\hyperlink{class_base_parser_a71a31d52e696e21c2d5c733a4cc6505f}{is\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Парсер файла лабиринта (две матрицы\+: правые и нижние стены). 
+
+\label{doc-constructors}
+\Hypertarget{class_maze_parser_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_maze_parser_afb461dc547a331e4fbe28876ae395e78}\index{MazeParser@{MazeParser}!MazeParser@{MazeParser}}
+\index{MazeParser@{MazeParser}!MazeParser@{MazeParser}}
+\doxysubsubsection{\texorpdfstring{MazeParser()}{MazeParser()}}
+{\footnotesize\ttfamily \label{class_maze_parser_afb461dc547a331e4fbe28876ae395e78} 
+Maze\+Parser\+::\+Maze\+Parser (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filepath}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_maze_parser_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_maze_parser_a259c89aad3acda754e008cb60342e859}\index{MazeParser@{MazeParser}!parseMazeFile@{parseMazeFile}}
+\index{parseMazeFile@{parseMazeFile}!MazeParser@{MazeParser}}
+\doxysubsubsection{\texorpdfstring{parseMazeFile()}{parseMazeFile()}}
+{\footnotesize\ttfamily \label{class_maze_parser_a259c89aad3acda754e008cb60342e859} 
+std\+::pair$<$ std\+::vector$<$ std\+::vector$<$ int $>$ $>$, std\+::vector$<$ std\+::vector$<$ int $>$ $>$ $>$ Maze\+Parser\+::parse\+Maze\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+model/include/\mbox{\hyperlink{parser_8h}{parser.\+h}}\item 
+model/source/\mbox{\hyperlink{parser_8cpp}{parser.\+cpp}}\end{DoxyCompactItemize}

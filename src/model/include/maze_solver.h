@@ -7,6 +7,9 @@
 
 using Path = std::vector<Point>;
 
+/// @brief Решатель лабиринта методом обхода в ширину (BFS).
+/// @details Гарантирует нахождение кратчайшего пути.
+///          Не изменяет исходный лабиринт.
 class MazeSolver {
 private:
   const Maze &maze_;

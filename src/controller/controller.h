@@ -11,6 +11,7 @@ struct Point;
 
 using Path = std::vector<Point>;
 
+/// @brief Параметры отрисовки сетки (размеры ячеек, толщины линий).
 struct RenderParams {
   int cellWidth;
   int cellHeight;
@@ -20,6 +21,9 @@ struct RenderParams {
   int solutionLineWidth;
 };
 
+/// @brief Слой контроллера (MVC): связывает модель и представление.
+/// @details Пересчитывает RenderParams при каждом изменении данных.
+///          Окно отрисовки фиксировано: 500×500 пикселей.
 class Controller {
 private:
   static constexpr int MAZE_WINDOW_WIDTH = 500;

@@ -10,6 +10,9 @@
 
 using std::vector;
 
+/// @brief Базовый класс парсера текстовых файлов с матрицами.
+/// @details Файл содержит строку «rows cols», затем одну или несколько матриц
+///          из нулей и единиц, разделённых пустыми строками.
 class BaseParser {
 protected:
   std::ifstream is_;
@@ -27,12 +30,14 @@ public:
   virtual ~BaseParser();
 };
 
+/// @brief Парсер файла лабиринта (две матрицы: правые и нижние стены).
 class MazeParser : public BaseParser {
 public:
   explicit MazeParser(const std::string &filepath) : BaseParser(filepath) {}
   std::pair<vector<vector<int>>, vector<vector<int>>> parseMazeFile();
 };
 
+/// @brief Парсер файла пещеры (одна матрица 0/1).
 class CaveParser : public BaseParser {
 public:
   explicit CaveParser(const std::string &filepath) : BaseParser(filepath) {}
