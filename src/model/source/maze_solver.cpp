@@ -1,5 +1,6 @@
 #include "../include/maze_solver.h"
 
+#include <algorithm>
 #include <queue>
 
 bool MazeSolver::isValidMove(size_t from_row, size_t from_col, size_t to_row,

@@ -22,6 +22,8 @@ MODEL_SOURCES = model/source/maze_generator.cpp \
                 model/source/parser.cpp \
                 model/source/maze_solver.cpp
 
+WEB_SOURCES = http/server.cpp controller/controller.cpp
+
 INFO          = test.info
 INFO_FILTERED = test_filtered.info
 
@@ -42,6 +44,9 @@ install: all
 uninstall:
 	rm -f $(INSTALL_DIR)/$(DIST_NAME)
 	@echo "Deleted: $(INSTALL_DIR)/$(DIST_NAME)"
+
+web:
+	$(CXX) $(CXXFLAGS) $(WEB_SOURCES) $(MODEL_SOURCES) -o web
 
 clean:
 	rm -rf $(BUILD_DIR) run_tests \
@@ -109,6 +114,8 @@ clang:
 		    model/include/*.h \
 		    controller/*.cpp \
 		    controller/*.h \
+			http/*.cpp \
+			http/*.h \
 			tests/*.cpp \
 		    view/source/**/*.cpp \
 		    view/include/**/*.h \
@@ -119,6 +126,8 @@ clang-fix:
 		    model/include/*.h \
 		    controller/*.cpp \
 		    controller/*.h \
+			http/*.cpp \
+			http/*.h \
 		    view/source/**/*.cpp \
 		    view/include/**/*.h \
             tests/*.cpp \
