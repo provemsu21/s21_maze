@@ -23,8 +23,8 @@
             <div class="group-box">
                 <h3>File</h3>
                 <button onclick="loadMaze()">Load</button>
-                <button onclick="saveMaze()">Save</button>
                 <input type="file" id="loadInput" accept=".txt" style="display: none;">
+                <button onclick="saveMaze()">Save</button>
                 <input type="file" id="saveInput" style="display: none;">
             </div>
 
@@ -50,7 +50,7 @@
             </div>
         </div>
 
-        <canvas id="mazeCanvas" width="500px" height="500px"></canvas>
+        <canvas id="mazeCanvas" width="500" height="500"></canvas>
     </div>
     <script src="/maze.js"></script>
 </body>

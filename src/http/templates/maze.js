@@ -1,5 +1,5 @@
-const canvas = document.getElementById('mazeCanvas');
-const ctx = canvas.getContext('2d');
+const caveCanvas = document.getElementById('mazeCanvas');
+const caveCtx = caveCanvas.getContext('2d');
 let mazeData = null;
 let solutionPath = [];
 
@@ -11,10 +11,15 @@ function openMaze() {
     window.location.href = '/maze.html';
 }
 
-function openCave() { alert('Cave in development'); }
+function openCave() {
+    window.location.href = '/cave.html';
+}
+
 function closeApp() { window.close(); }
 
 async function generateMaze() {
+    solutionPath = [];
+
     const rows = document.getElementById('genRows').value;
     const cols = document.getElementById('genCols').value;
     
@@ -24,13 +29,33 @@ async function generateMaze() {
 }
 
 async function loadMaze() {
-    const filePath = prompt('Path to load Maze:');
-    if (filePath) {
-        const response = await fetch(`/api/maze/load?file=${filePath}`);
-        mazeData = await response.json();
-        updateSpinBoxes();
-        drawMaze();
-    }
+    solutionPath = [];
+    
+    const input = document.getElementById('loadInput');
+    
+    input.onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+            input.value = '';
+            return;
+        }
+        
+        const fileName = file.name;
+        
+        const response = await fetch(`/api/maze/load?file=${fileName}`);
+        
+        if (response.ok) {
+            mazeData = await response.json();
+            updateSpinBoxes();
+            drawMaze();
+        } else {
+            alert('Error: ' + await response.text());
+        }
+        
+        input.value = '';
+    };
+    
+    input.click();
 }
 
 async function saveMaze() {
@@ -54,8 +79,8 @@ async function solveMaze() {
 }
 
 function drawMaze() {
-    ctx.fillStyle = 'white';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    caveCtx.fillStyle = 'white';
+    caveCtx.fillRect(0, 0, caveCanvas.width, caveCanvas.height);
     
     if (!mazeData) return;
     
@@ -64,11 +89,11 @@ function drawMaze() {
     const rightWalls = mazeData.rightWalls;
     const bottomWalls = mazeData.bottomWalls;
     
-    ctx.strokeStyle = 'black';
-    ctx.lineWidth = WALL_THICKNESS;
-    ctx.lineCap = 'square';
+    caveCtx.strokeStyle = 'black';
+    caveCtx.lineWidth = WALL_THICKNESS;
+    caveCtx.lineCap = 'square';
     
-    ctx.strokeRect(0, 0, cols * CELL_WIDTH, rows * CELL_HEIGHT);
+    caveCtx.strokeRect(0, 0, cols * CELL_WIDTH, rows * CELL_HEIGHT);
     
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
@@ -76,17 +101,17 @@ function drawMaze() {
             const y = i * CELL_HEIGHT;
             
             if (rightWalls[i][j]) {
-                ctx.beginPath();
-                ctx.moveTo(x + CELL_WIDTH, y);
-                ctx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
-                ctx.stroke();
+                caveCtx.beginPath();
+                caveCtx.moveTo(x + CELL_WIDTH, y);
+                caveCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                caveCtx.stroke();
             }
             
             if (bottomWalls[i][j]) {
-                ctx.beginPath();
-                ctx.moveTo(x, y + CELL_HEIGHT);
-                ctx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
-                ctx.stroke();
+                caveCtx.beginPath();
+                caveCtx.moveTo(x, y + CELL_HEIGHT);
+                caveCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                caveCtx.stroke();
             }
         }
     }
@@ -97,20 +122,20 @@ function drawMaze() {
 function drawSolution() {
     if (solutionPath.length < 2) return;
     
-    ctx.strokeStyle = 'red';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
+    caveCtx.strokeStyle = 'red';
+    caveCtx.lineWidth = 4;
+    caveCtx.lineCap = 'round';
     
-    ctx.beginPath();
+    caveCtx.beginPath();
     for (let i = 0; i < solutionPath.length; i++) {
         const point = solutionPath[i];
         const x = point.col * CELL_WIDTH + CELL_WIDTH / 2;
         const y = point.row * CELL_HEIGHT + CELL_HEIGHT / 2;
         
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        if (i === 0) caveCtx.moveTo(x, y);
+        else caveCtx.lineTo(x, y);
     }
-    ctx.stroke();
+    caveCtx.stroke();
 }
 
 function updateSpinBoxes() {
