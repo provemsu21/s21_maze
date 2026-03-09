@@ -49,7 +49,7 @@ web:
 	$(CXX) $(CXXFLAGS) $(WEB_SOURCES) $(MODEL_SOURCES) -o web
 
 clean:
-	rm -rf $(BUILD_DIR) run_tests \
+	rm -rf $(BUILD_DIR) run_tests web\
 	       *.gcda *.gcno *.info $(INFO_FILTERED) \
 	       report $(DIST_DIR) $(DIST_NAME).tar.gz docs*
 
