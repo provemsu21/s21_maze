@@ -1,6 +1,6 @@
 let mazeCanvas, mazeCtx, mazeData = null;
-let solutionPath = [];
-let renderParams = {};
+let mazeSolutionPath = [];
+let mazeRenderParams = {};
 
 document.addEventListener('DOMContentLoaded', function() {
     mazeCanvas = document.getElementById('mazeCanvas');
@@ -26,7 +26,7 @@ function openCave() {
 function closeApp() { window.close(); }
 
 async function generateMaze() {
-    solutionPath = [];
+    mazeSolutionPath = [];
 
     const rows = document.getElementById('genRows').value;
     const cols = document.getElementById('genCols').value;
@@ -41,16 +41,16 @@ async function generateMaze() {
         bottomWalls: data.bottomWalls
     };
     
-    renderParams = data.renderParams;
+    mazeRenderParams = data.renderParams;
     
-    mazeCanvas.width = renderParams.windowWidth;
-    mazeCanvas.height = renderParams.windowHeight;
+    mazeCanvas.width = mazeRenderParams.windowWidth;
+    mazeCanvas.height = mazeRenderParams.windowHeight;
     
     drawMaze();
 }
 
 async function loadMaze() {
-    solutionPath = [];
+    mazeSolutionPath = [];
 
     const input = document.getElementById('loadInput');
     
@@ -72,10 +72,10 @@ async function loadMaze() {
                 bottomWalls: data.bottomWalls
             };
 
-            renderParams = data.renderParams;
+            mazeRenderParams = data.renderParams;
 
-            mazeCanvas.width = renderParams.windowWidth;
-            mazeCanvas.height = renderParams.windowHeight;
+            mazeCanvas.width = mazeRenderParams.windowWidth;
+            mazeCanvas.height = mazeRenderParams.windowHeight;
 
             updateSpinBoxes();
             drawMaze();
@@ -104,8 +104,10 @@ async function solveMaze() {
     const endCol = parseInt(document.getElementById('endCol').value);
     
     const response = await fetch(`/api/maze/solve?startRow=${startRow}&startCol=${startCol}&endRow=${endRow}&endCol=${endCol}`);
+
     const data = await response.json();
-    solutionPath = data.path;
+    mazeSolutionPath = data.path;
+
     drawMaze();
 }
 
@@ -113,33 +115,33 @@ function drawMaze() {
     mazeCtx.fillStyle = 'white';
     mazeCtx.fillRect(0, 0, mazeCanvas.width, mazeCanvas.height);
     
-    if (!mazeData || !renderParams.cellWidth) return;
+    if (!mazeData || !mazeRenderParams.cellWidth) return;
     
     const rows = mazeData.rows;
     const cols = mazeData.cols;
     
     mazeCtx.strokeStyle = 'black';
-    mazeCtx.lineWidth = renderParams.wallThickness;
+    mazeCtx.lineWidth = mazeRenderParams.wallThickness;
     mazeCtx.lineCap = 'square';
     
-    mazeCtx.strokeRect(0, 0, cols * renderParams.cellWidth, rows * renderParams.cellHeight);
+    mazeCtx.strokeRect(0, 0, cols * mazeRenderParams.cellWidth, rows * mazeRenderParams.cellHeight);
     
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-            const x = j * renderParams.cellWidth;
-            const y = i * renderParams.cellHeight;
+            const x = j * mazeRenderParams.cellWidth;
+            const y = i * mazeRenderParams.cellHeight;
             
             if (mazeData.rightWalls[i][j]) {
                 mazeCtx.beginPath();
-                mazeCtx.moveTo(x + renderParams.cellWidth, y);
-                mazeCtx.lineTo(x + renderParams.cellWidth, y + renderParams.cellHeight);
+                mazeCtx.moveTo(x + mazeRenderParams.cellWidth, y);
+                mazeCtx.lineTo(x + mazeRenderParams.cellWidth, y + mazeRenderParams.cellHeight);
                 mazeCtx.stroke();
             }
 
             if (mazeData.bottomWalls[i][j]) {
                 mazeCtx.beginPath();
-                mazeCtx.moveTo(x, y + renderParams.cellHeight);
-                mazeCtx.lineTo(x + renderParams.cellWidth, y + renderParams.cellHeight);
+                mazeCtx.moveTo(x, y + mazeRenderParams.cellHeight);
+                mazeCtx.lineTo(x + mazeRenderParams.cellWidth, y + mazeRenderParams.cellHeight);
                 mazeCtx.stroke();
             }
         }
@@ -149,17 +151,17 @@ function drawMaze() {
 }
 
 function drawSolution() {
-    if (solutionPath.length < 2 || !renderParams.cellWidth) return;
+    if (mazeSolutionPath.length < 2 || !mazeRenderParams.cellWidth) return;
     
     mazeCtx.strokeStyle = 'red';
-    mazeCtx.lineWidth = renderParams.solutionLineWidth;;
+    mazeCtx.lineWidth = mazeRenderParams.solutionLineWidth;;
     mazeCtx.lineCap = 'round';
     
     mazeCtx.beginPath();
-    for (let i = 0; i < solutionPath.length; i++) {
-        const point = solutionPath[i];
-        const x = point.col * renderParams.cellWidth  + renderParams.cellWidth / 2;
-        const y = point.row * renderParams.cellHeight + renderParams.cellHeight / 2;
+    for (let i = 0; i < mazeSolutionPath.length; i++) {
+        const point = mazeSolutionPath[i];
+        const x = point.col * mazeRenderParams.cellWidth  + mazeRenderParams.cellWidth / 2;
+        const y = point.row * mazeRenderParams.cellHeight + mazeRenderParams.cellHeight / 2;
         
         if (i === 0) mazeCtx.moveTo(x, y);
         else mazeCtx.lineTo(x, y);

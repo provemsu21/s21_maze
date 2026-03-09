@@ -232,6 +232,8 @@ void Server::sendCaveData(auto& res) {
     return;
   }
 
+  controller_->calculateCaveRenderParams();
+
   const Cave* cave = controller_->getCave();
 
   nlohmann::json j;
@@ -245,5 +247,14 @@ void Server::sendCaveData(auto& res) {
     }
   }
   j["grid"] = grid;
+
+  auto& params = controller_->getCaveRenderParams();
+  j["renderParams"] = {{"cellWidth", params.cellWidth},
+                       {"cellHeight", params.cellHeight},
+                       {"wallThickness", params.wallThickness},
+                       {"solutionLineWidth", params.solutionLineWidth},
+                       {"windowWidth", params.windowWidth},
+                       {"windowHeight", params.windowHeight}};
+
   res.set_content(j.dump(2), "application/json");
 }

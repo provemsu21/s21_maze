@@ -1,6 +1,7 @@
 let caveCanvas, caveCtx, caveData = null;
-let autoRunning = false;
-let intervalId = null;
+let caveAutoRunning = false;
+let caveIntervalId = null;
+let caveRenderParams = {};
 
 document.addEventListener('DOMContentLoaded', () => {
     caveCanvas = document.getElementById('caveCanvas');
@@ -24,7 +25,19 @@ async function generateCave() {
     const spawn = document.getElementById('spawnFactor').value;
     
     const response = await fetch(`/api/cave/generate?rows=${rows}&cols=${cols}&alive=${alive}&death=${death}&spawn=${spawn}`);
-    caveData = await response.json();
+    const data = await response.json();
+    
+    caveData = {
+        rows: data.rows,
+        cols: data.cols,
+        grid: data.grid
+    };
+
+    caveRenderParams = data.renderParams;
+    
+    caveCanvas.width = caveRenderParams.windowWidth;
+    caveCanvas.height = caveRenderParams.windowHeight;
+
     drawCave();
 }
 
@@ -40,7 +53,19 @@ async function loadCave() {
         const response = await fetch(`/api/cave/load?file=${fileName}`);
 
         if (response.ok) {
-            caveData = await response.json();
+            const data = await response.json();
+
+            caveData = {
+                rows: data.rows,
+                cols: data.cols,
+                grid: data.grid
+            };
+
+            caveRenderParams = data.renderParams;
+
+            caveCanvas.width = caveRenderParams.windowWidth;
+            caveCanvas.height = caveRenderParams.windowHeight;
+
             drawCave();
         } else {
             alert('Error: ' + await response.text());
@@ -53,7 +78,7 @@ async function loadCave() {
 
 async function saveCave() {
     const filePath = prompt('Path to save Cave:');
-    
+
     if (filePath) {
         await fetch(`/api/cave/save?file=${filePath}`, { method: 'POST' });
         alert('Saved!');
@@ -66,7 +91,9 @@ async function stepCave() {
     });
 
     if (response.ok) {
-        caveData = await response.json();
+        const data = await response.json();
+        caveData.grid = data.grid;
+        
         drawCave();
     }
 }
@@ -74,14 +101,14 @@ async function stepCave() {
 function toggleAuto() {
     const btn = document.getElementById('autoBtn');
     
-    if (!autoRunning) {
-        autoRunning = true;
+    if (!caveAutoRunning) {
+        caveAutoRunning = true;
         btn.textContent = 'Stop Auto';
-        intervalId = setInterval(stepCave, document.getElementById('interval').value);
+        caveIntervalId = setInterval(stepCave, document.getElementById('interval').value);
     } else {
-        autoRunning = false;
+        caveAutoRunning = false;
         btn.textContent = 'Start Auto';
-        clearInterval(intervalId);
+        clearInterval(caveIntervalId);
     }
 }
 
@@ -89,18 +116,19 @@ function drawCave() {
     caveCtx.fillStyle = 'black';
     caveCtx.fillRect(0, 0, caveCanvas.width, caveCanvas.height);
     
-    if (!caveData) return;
+    if (!caveData || !caveRenderParams.cellWidth) return;
     
     const rows = caveData.rows;
     const cols = caveData.cols;
-    const cellSize = Math.min(caveCanvas.width / cols, caveCanvas.height / rows);
     
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-            const x = j * cellSize;
-            const y = i * cellSize;
+            const x = j * caveRenderParams.cellWidth;
+            const y = i * caveRenderParams.cellHeight;
+
             caveCtx.fillStyle = caveData.grid[i][j] ? 'black' : 'white';
-            caveCtx.fillRect(x, y, cellSize, cellSize);
+
+            caveCtx.fillRect(x, y, caveRenderParams.cellWidth, caveRenderParams.cellHeight);
         }
     }
 }
