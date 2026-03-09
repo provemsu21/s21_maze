@@ -1,18 +1,29 @@
-const caveCanvas = document.getElementById('mazeCanvas');
-const caveCtx = caveCanvas.getContext('2d');
-let mazeData = null;
+let mazeCanvas, mazeCtx, mazeData = null;
 let solutionPath = [];
 
 const CELL_WIDTH = 50;
 const CELL_HEIGHT = 50;
 const WALL_THICKNESS = 2;
 
+document.addEventListener('DOMContentLoaded', function() {
+    mazeCanvas = document.getElementById('mazeCanvas');
+    mazeCtx = mazeCanvas.getContext('2d');
+    
+    window.openMaze = openMaze;
+    window.openCave = openCave;
+    window.closeApp = closeApp;
+    window.generateMaze = generateMaze;
+    window.loadMaze = loadMaze;
+    window.saveMaze = saveMaze;
+    window.solveMaze = solveMaze;
+});
+
 function openMaze() {
-    window.location.href = '/maze.html';
+    window.open('/maze.html');
 }
 
 function openCave() {
-    window.location.href = '/cave.html';
+    window.open('/cave.html');
 }
 
 function closeApp() { window.close(); }
@@ -30,15 +41,12 @@ async function generateMaze() {
 
 async function loadMaze() {
     solutionPath = [];
-    
+
     const input = document.getElementById('loadInput');
     
     input.onchange = async (e) => {
         const file = e.target.files[0];
-        if (!file) {
-            input.value = '';
-            return;
-        }
+        if (!file) return;
         
         const fileName = file.name;
         
@@ -79,8 +87,8 @@ async function solveMaze() {
 }
 
 function drawMaze() {
-    caveCtx.fillStyle = 'white';
-    caveCtx.fillRect(0, 0, caveCanvas.width, caveCanvas.height);
+    mazeCtx.fillStyle = 'white';
+    mazeCtx.fillRect(0, 0, mazeCanvas.width, mazeCanvas.height);
     
     if (!mazeData) return;
     
@@ -89,11 +97,11 @@ function drawMaze() {
     const rightWalls = mazeData.rightWalls;
     const bottomWalls = mazeData.bottomWalls;
     
-    caveCtx.strokeStyle = 'black';
-    caveCtx.lineWidth = WALL_THICKNESS;
-    caveCtx.lineCap = 'square';
+    mazeCtx.strokeStyle = 'black';
+    mazeCtx.lineWidth = WALL_THICKNESS;
+    mazeCtx.lineCap = 'square';
     
-    caveCtx.strokeRect(0, 0, cols * CELL_WIDTH, rows * CELL_HEIGHT);
+    mazeCtx.strokeRect(0, 0, cols * CELL_WIDTH, rows * CELL_HEIGHT);
     
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
@@ -101,17 +109,17 @@ function drawMaze() {
             const y = i * CELL_HEIGHT;
             
             if (rightWalls[i][j]) {
-                caveCtx.beginPath();
-                caveCtx.moveTo(x + CELL_WIDTH, y);
-                caveCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
-                caveCtx.stroke();
+                mazeCtx.beginPath();
+                mazeCtx.moveTo(x + CELL_WIDTH, y);
+                mazeCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                mazeCtx.stroke();
             }
             
             if (bottomWalls[i][j]) {
-                caveCtx.beginPath();
-                caveCtx.moveTo(x, y + CELL_HEIGHT);
-                caveCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
-                caveCtx.stroke();
+                mazeCtx.beginPath();
+                mazeCtx.moveTo(x, y + CELL_HEIGHT);
+                mazeCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                mazeCtx.stroke();
             }
         }
     }
@@ -122,20 +130,20 @@ function drawMaze() {
 function drawSolution() {
     if (solutionPath.length < 2) return;
     
-    caveCtx.strokeStyle = 'red';
-    caveCtx.lineWidth = 4;
-    caveCtx.lineCap = 'round';
+    mazeCtx.strokeStyle = 'red';
+    mazeCtx.lineWidth = 4;
+    mazeCtx.lineCap = 'round';
     
-    caveCtx.beginPath();
+    mazeCtx.beginPath();
     for (let i = 0; i < solutionPath.length; i++) {
         const point = solutionPath[i];
         const x = point.col * CELL_WIDTH + CELL_WIDTH / 2;
         const y = point.row * CELL_HEIGHT + CELL_HEIGHT / 2;
         
-        if (i === 0) caveCtx.moveTo(x, y);
-        else caveCtx.lineTo(x, y);
+        if (i === 0) mazeCtx.moveTo(x, y);
+        else mazeCtx.lineTo(x, y);
     }
-    caveCtx.stroke();
+    mazeCtx.stroke();
 }
 
 function updateSpinBoxes() {
