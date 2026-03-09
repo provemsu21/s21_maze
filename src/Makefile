@@ -89,6 +89,12 @@ tests:
 	$(CXX) $(CXXFLAGS) $(TEST_SOURCES) $(MODEL_SOURCES) $(TEST_FLAGS) -o run_tests
 	./run_tests
 
+run-web:
+	./web
+
+run-app:
+	./build/main
+
 gcov_report: clean
 	$(CXX) $(CXXFLAGS) --coverage \
 	    $(TEST_SOURCES) $(MODEL_SOURCES) $(TEST_FLAGS) -o run_tests

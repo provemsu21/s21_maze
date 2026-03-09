@@ -33,9 +33,6 @@ void Server::handleMazeGenerate(auto& req, auto& res) {
     controller_->generateMaze(rows, cols);
 
     const Maze* maze = controller_->getMaze();
-    nlohmann::json j;
-    j["rows"] = maze->getRows();
-    j["cols"] = maze->getCols();
 
     std::vector<std::vector<bool>> rightWalls, bottomWalls;
     for (size_t i = 0; i < maze->getRows(); ++i) {
@@ -48,8 +45,25 @@ void Server::handleMazeGenerate(auto& req, auto& res) {
       bottomWalls.push_back(rowBottom);
     }
 
+    nlohmann::json j;
+
     j["rightWalls"] = rightWalls;
     j["bottomWalls"] = bottomWalls;
+
+    controller_->calculateMazeRenderParams();
+
+    j["rows"] = maze->getRows();
+    j["cols"] = maze->getCols();
+    j["rightWalls"] = rightWalls;
+    j["bottomWalls"] = bottomWalls;
+
+    auto& params = controller_->getMazeRenderParams();
+    j["renderParams"] = {{"cellWidth", params.cellWidth},
+                         {"cellHeight", params.cellHeight},
+                         {"wallThickness", params.wallThickness},
+                         {"solutionLineWidth", params.solutionLineWidth},
+                         {"windowWidth", params.windowWidth},
+                         {"windowHeight", params.windowHeight}};
 
     res.set_content(j.dump(2), "application/json");
   } catch (const std::exception& e) {
@@ -62,7 +76,9 @@ void Server::handleMazeGenerate(auto& req, auto& res) {
 void Server::handleMazeLoad(auto& req, auto& res) {
   try {
     std::string file = req.get_param_value("file");
+
     controller_->loadMazeFromFile(file);
+
     sendMazeData(res);
   } catch (const std::exception& e) {
     res.status = 400;
@@ -115,6 +131,11 @@ void Server::handleMazeSolve(auto& req, auto& res) {
 }
 
 void Server::sendMazeData(auto& res) {
+  if (!controller_->hasMaze()) {
+    res.status = 404;
+    return;
+  }
+
   const Maze* maze = controller_->getMaze();
 
   nlohmann::json j;
@@ -134,6 +155,15 @@ void Server::sendMazeData(auto& res) {
 
   j["rightWalls"] = rightWalls;
   j["bottomWalls"] = bottomWalls;
+
+  auto& params = controller_->getMazeRenderParams();
+  j["renderParams"] = {{"cellWidth", params.cellWidth},
+                       {"cellHeight", params.cellHeight},
+                       {"wallThickness", params.wallThickness},
+                       {"solutionLineWidth", params.solutionLineWidth},
+                       {"windowWidth", params.windowWidth},
+                       {"windowHeight", params.windowHeight}};
+
   res.set_content(j.dump(2), "application/json");
 }
 

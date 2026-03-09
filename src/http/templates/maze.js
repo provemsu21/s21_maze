@@ -1,9 +1,6 @@
 let mazeCanvas, mazeCtx, mazeData = null;
 let solutionPath = [];
-
-const CELL_WIDTH = 50;
-const CELL_HEIGHT = 50;
-const WALL_THICKNESS = 2;
+let renderParams = {};
 
 document.addEventListener('DOMContentLoaded', function() {
     mazeCanvas = document.getElementById('mazeCanvas');
@@ -35,7 +32,20 @@ async function generateMaze() {
     const cols = document.getElementById('genCols').value;
     
     const response = await fetch(`/api/maze/generate?rows=${rows}&cols=${cols}`);
-    mazeData = await response.json();
+    const data = await response.json();
+    
+    mazeData = {
+        rows: data.rows,
+        cols: data.cols,
+        rightWalls: data.rightWalls,
+        bottomWalls: data.bottomWalls
+    };
+    
+    renderParams = data.renderParams;
+    
+    mazeCanvas.width = renderParams.windowWidth;
+    mazeCanvas.height = renderParams.windowHeight;
+    
     drawMaze();
 }
 
@@ -53,7 +63,20 @@ async function loadMaze() {
         const response = await fetch(`/api/maze/load?file=${fileName}`);
         
         if (response.ok) {
-            mazeData = await response.json();
+            const data = await response.json();
+
+            mazeData = {
+                rows: data.rows,
+                cols: data.cols,
+                rightWalls: data.rightWalls,
+                bottomWalls: data.bottomWalls
+            };
+
+            renderParams = data.renderParams;
+
+            mazeCanvas.width = renderParams.windowWidth;
+            mazeCanvas.height = renderParams.windowHeight;
+
             updateSpinBoxes();
             drawMaze();
         } else {
@@ -90,35 +113,33 @@ function drawMaze() {
     mazeCtx.fillStyle = 'white';
     mazeCtx.fillRect(0, 0, mazeCanvas.width, mazeCanvas.height);
     
-    if (!mazeData) return;
+    if (!mazeData || !renderParams.cellWidth) return;
     
     const rows = mazeData.rows;
     const cols = mazeData.cols;
-    const rightWalls = mazeData.rightWalls;
-    const bottomWalls = mazeData.bottomWalls;
     
     mazeCtx.strokeStyle = 'black';
-    mazeCtx.lineWidth = WALL_THICKNESS;
+    mazeCtx.lineWidth = renderParams.wallThickness;
     mazeCtx.lineCap = 'square';
     
-    mazeCtx.strokeRect(0, 0, cols * CELL_WIDTH, rows * CELL_HEIGHT);
+    mazeCtx.strokeRect(0, 0, cols * renderParams.cellWidth, rows * renderParams.cellHeight);
     
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-            const x = j * CELL_WIDTH;
-            const y = i * CELL_HEIGHT;
+            const x = j * renderParams.cellWidth;
+            const y = i * renderParams.cellHeight;
             
-            if (rightWalls[i][j]) {
+            if (mazeData.rightWalls[i][j]) {
                 mazeCtx.beginPath();
-                mazeCtx.moveTo(x + CELL_WIDTH, y);
-                mazeCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                mazeCtx.moveTo(x + renderParams.cellWidth, y);
+                mazeCtx.lineTo(x + renderParams.cellWidth, y + renderParams.cellHeight);
                 mazeCtx.stroke();
             }
-            
-            if (bottomWalls[i][j]) {
+
+            if (mazeData.bottomWalls[i][j]) {
                 mazeCtx.beginPath();
-                mazeCtx.moveTo(x, y + CELL_HEIGHT);
-                mazeCtx.lineTo(x + CELL_WIDTH, y + CELL_HEIGHT);
+                mazeCtx.moveTo(x, y + renderParams.cellHeight);
+                mazeCtx.lineTo(x + renderParams.cellWidth, y + renderParams.cellHeight);
                 mazeCtx.stroke();
             }
         }
@@ -128,17 +149,17 @@ function drawMaze() {
 }
 
 function drawSolution() {
-    if (solutionPath.length < 2) return;
+    if (solutionPath.length < 2 || !renderParams.cellWidth) return;
     
     mazeCtx.strokeStyle = 'red';
-    mazeCtx.lineWidth = 4;
+    mazeCtx.lineWidth = renderParams.solutionLineWidth;;
     mazeCtx.lineCap = 'round';
     
     mazeCtx.beginPath();
     for (let i = 0; i < solutionPath.length; i++) {
         const point = solutionPath[i];
-        const x = point.col * CELL_WIDTH + CELL_WIDTH / 2;
-        const y = point.row * CELL_HEIGHT + CELL_HEIGHT / 2;
+        const x = point.col * renderParams.cellWidth  + renderParams.cellWidth / 2;
+        const y = point.row * renderParams.cellHeight + renderParams.cellHeight / 2;
         
         if (i === 0) mazeCtx.moveTo(x, y);
         else mazeCtx.lineTo(x, y);

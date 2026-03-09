@@ -40,6 +40,7 @@ class Server {
   void handleMazeSave(auto& req, auto& res);
   void handleMazeSolve(auto& req, auto& res);
   void sendMazeData(auto& res);
+  void sendMazeRenderParams(auto& res);
 
   void handleCaveGenerate(auto& req, auto& res);
   void handleCaveLoad(auto& req, auto& res);
